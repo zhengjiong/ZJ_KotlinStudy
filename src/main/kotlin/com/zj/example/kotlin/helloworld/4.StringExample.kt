@@ -21,4 +21,30 @@ fun main(args: Array<String>) {
 
     //使用kotlin的字符模板功能, 输出和上面的一样
     println("$arg1 + $arg2 = ${arg1 + arg2}")
+
+
+    //Hello "Trump"
+    val sayHello: String = "Hello \"Trump\""
+    println(sayHello)
+
+
+    /**
+     * 输出:
+     * $1000
+     */
+    val money: Int = 1000
+    println("$" + "$money")
+    println("$$money")
+    println("\$1000")
+
+    /**
+     * 三个引号, 按原本的样式输出
+     */
+    val rawString: String = """
+        zheng jiong  \t
+        jiong zheng  \n
+        $$money
+        """
+    println(rawString)
+    println(rawString.length)
 }
