@@ -14,6 +14,8 @@ fun main(args: Array<String>) {
 
     //会输出say zhengjiong
     println(say3())
+
+    containEmpty("a", null)
 }
 
 
@@ -47,3 +49,32 @@ fun getDefaultValue(args: Int = 9) = args
  * 这时候你可以调用say()，来得到默认的字符串 "say zhengjiong"，也可以自己传入参数say("world")来得到传入参数值。
  */
 fun say3(args: String = "say zhengjiong"): String = args
+
+
+/**
+ * 可变参数
+ * 同 Java 的变长参数一样，Kotlin 也支持变长参数
+ * 在Kotlin中，使用关键字vararg来表示
+ */
+fun containEmpty(vararg str: String?): Boolean{
+    for (s in str) {
+        println(s)
+        if (s == null || s.length == 0) {
+            return true
+        }
+    }
+
+    return false
+}
+
+/**
+2.3.4 扩展函数
+
+你可以给父类添加一个方法，这个方法将可以在所有子类中使用
+例如，在 Android 开发中，我们常常使用这样的扩展函数：
+
+fun Activity.toast(message: CharSequence, duration: Int = Toast.LENGTH_SHORT) {
+    Toast.makeText(this, message, duration).show()
+}
+这样，我们就可以在每一个Activity中直接使用toast()函数了。
+ */
