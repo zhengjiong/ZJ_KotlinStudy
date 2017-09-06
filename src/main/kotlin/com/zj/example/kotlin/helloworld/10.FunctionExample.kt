@@ -15,7 +15,8 @@ fun main(args: Array<String>) {
     //会输出say zhengjiong
     println(say3())
 
-    containEmpty("a", null)
+    //会输出true
+    println(containEmpty("a", null))
 }
 
 
@@ -58,10 +59,8 @@ fun say3(args: String = "say zhengjiong"): String = args
  */
 fun containEmpty(vararg str: String?): Boolean{
     for (s in str) {
-        println(s)
-        if (s == null || s.length == 0) {
-            return true
-        }
+        //s为空的时候会返回true
+        s ?: return true
     }
 
     return false
