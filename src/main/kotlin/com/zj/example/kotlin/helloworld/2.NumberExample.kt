@@ -1,5 +1,10 @@
 package com.zj.example.kotlin.helloworld
 
+/**
+ *
+ * CreateTime: 17/9/6  10:40
+ * @author 郑炯
+ */
 
 val aInt: Int = 1
 val bInt: Int = 0xFF
@@ -19,6 +24,9 @@ fun main(args: Array<String>) {
     println(aInt)
     println(bInt)
     println(cInt)
+
+    //输出 1 + 255 = 256
+    println("$aInt + $bInt = ${aInt + bInt}")
 
     println(aLong)
     println(bLong)

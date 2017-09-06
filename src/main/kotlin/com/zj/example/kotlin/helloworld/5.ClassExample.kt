@@ -1,12 +1,20 @@
 package com.zj.example.kotlin.helloworld
 
 /**
+ *
+ * CreateTime: 17/9/6  10:40
+ * @author 郑炯
+ */
+
+/**
  * 可以不加constructor,
  * 加了open才可以被继承
  *
  */
 open class Animal constructor(var name: String, var color: String, var age: Int) {
-
+    fun printName(){
+        println("name is $name")
+    }
 }
 
 /**
@@ -24,8 +32,13 @@ class Cat(name: String, color: String, age: Int) : Animal(name, color, age) {
 
 fun main(args: Array<String>) {
     val dog: Animal = Animal("🐶", "白色", 1)
-    println(dog.name)
+    dog.printName()
 
     val cat: Cat = Cat("🐈", "黑色", 2)
-    println(cat.name)
+    cat.printName()
+
+    /**
+     * Kotlin 创建对象的时候并不需要new关键字，而是像调用普通方法一样直接调用构造方法就可以了。
+     */
+    Cat("猫", "白色", 1).printName()
 }

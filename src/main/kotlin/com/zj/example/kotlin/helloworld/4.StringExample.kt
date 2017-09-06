@@ -1,5 +1,11 @@
 package com.zj.example.kotlin.helloworld
 
+/**
+ *
+ * CreateTime: 17/9/6  10:40
+ * @author 郑炯
+ */
+
 val aStr: String = "zhengjiong"
 val aFromChars: String = String(charArrayOf('z', 'h', 'e', 'n', 'g', 'j', 'i', 'o', 'n', 'g'))
 
