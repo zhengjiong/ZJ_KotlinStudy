@@ -6,9 +6,9 @@ package com.zj.example.kotlin.basicsknowledge
  * @author 郑炯
  */
 
-fun main(args: Array<String>){
-    val a = Customer("a");
-    println(a())
+fun main(args: Array<String>) {
+    val a = Customer("jinjin");
+    println(a.name)
 }
 
 /**
@@ -53,7 +53,7 @@ class Dog(var name: String) {
 /**
  * 注意主构造函数的参数可以用在初始化块内，也可以用在类的属性初始化声明处：
  */
-class Customer(name: String){
+class Customer(val name: String) {
     val upperCaseName = name.toUpperCase()
 }
 
@@ -80,9 +80,10 @@ class SecondConstructorClass2(val name: String) {
  * 如果一个非抽象类没有声明构造函数(主构造函数或二级构造函数)，它会产生一个没有参数的构造函数。该构造函数的可见
  * 性是 public 。如果你不想你的类有公共的构造函数，你就得声明一个拥有非默认可见性的空主构造函数：
  */
-class ConstructorClass{
+class ConstructorClass {
 }
-class PrivateConstructorClass private constructor(){
+
+class PrivateConstructorClass private constructor() {
 }
 
 /**
@@ -90,5 +91,68 @@ class PrivateConstructorClass private constructor(){
  * 这个构造函数会直接使用默认值。这使得 Kotlin 可以更简单的使用像 Jackson 或者 JPA
  * 这样使用无参构造函数来创建类实例的库。
  */
-class DefaultValueConstructorClass(name:String = "ZhengJiong"){
+class DefaultValueConstructorClass(name: String = "ZhengJiong") {
+}
+
+
+fun main2(args: Array<String>) {
+    val b = SecondaryConstructorClass2("zj")
+    println(b.name)
+}
+
+
+fun main3(args: Array<String>) {
+    var obj = SecondaryConstructorClass1("zhengjiong", 32)
+    println("${obj.name} ${obj.age}")
+}
+
+/**
+ * 如果声明了主构造函数, 二级构造函数必须通过this调用主构造函数
+ * 由于次级构造函数不能直接将参数转换为字段，所以需要手动声明一个 age 字段，并为 age 字段赋值。
+ */
+class SecondaryConstructorClass1(val name: String) {
+    var age: Int? = 0;
+
+    constructor(name: String, age: Int) : this(name) {
+        this.age = age
+    }
+}
+
+/**
+ * 由于次级构造函数不能直接将参数转换为字段，所以需要手动声明一个 name 字段，并为 name 字段赋值。
+ */
+class SecondaryConstructorClass2 {
+    var name: String? = null
+
+    constructor(name: String) {
+        this.name = name
+    }
+}
+
+
+fun main4(args: Array<String>) {
+    var obj = ConstructorPrivateClass("zj")
+}
+
+/**
+ * 如果一个非抽象类没有声明构造函数(主构造函数或二级构造函数)，它会产生一个没有参数的构造函数。该
+ * 构造函数的可见性是 public 。如果你不想你的类有公共的构造函数，你就得声明一个拥有非默认可见性的空主构造函数：
+ */
+class ConstructorPrivateClass private constructor() {
+    var name: String? = null
+
+    /**
+     * 默认构造参数是private的不能通过其创建对象, 但是这个有参构造函数创建对象,
+     * 如果声明了主构造函数, 二级构造函数必须通过this调用主构造函数
+     */
+    constructor(name: String) : this() {
+
+    }
+
+    /**
+     * 可以通过这个构造函数调用上面那个构造函数
+     */
+    constructor(age: Int) : this("zhengjiong") {
+
+    }
 }
