@@ -8,9 +8,10 @@ package com.zj.example.kotlin.basicsknowledge
 
 fun main(args: Array<String>) {
     var example = FunctionExample函数()
-    example.sum1(1, 2)
-    example.sum2(1, 2)
-
+    //example.sum1(1, 2)
+    //example.sum2(1, 2)
+    //example.testReturn()
+    example.testReturn2()
 }
 
 class FunctionExample函数 {
@@ -50,5 +51,46 @@ class FunctionExample函数 {
      */
     var sayHi5 = { name: String ->
         println("Hi $name")
+    }
+
+
+    /**
+     * 输出结果:
+     * it is a
+     */
+    fun testReturn() {
+        var arrayOfStr = arrayOf("a", "b", "c")
+
+
+        arrayOfStr.forEach {
+            /**
+             * 这里会返回整个testReturn方法, 导致
+             * 后面的end不会执行
+             */
+            if (it == "b") {
+                return
+            }
+            println("it is $it")
+        }
+
+        println("end")
+    }
+
+    /**
+     * 输出结果:
+     * it is a
+     * it is c
+     * end
+     */
+    fun testReturn2() {
+        var arrayofStr = arrayOf("a", "b", "c")
+
+        arrayofStr.forEach(fun(element: String) {
+            if (element == "b") {
+                return;
+            }
+            println("it is $element")
+        })
+        println("end")
     }
 }

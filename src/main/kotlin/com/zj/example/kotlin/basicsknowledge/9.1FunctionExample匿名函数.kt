@@ -20,7 +20,7 @@ var anonyFun1 = fun(): Unit {
 }
 
 /**
- * 匿名函数(没有返回值的情况)
+ * 匿名函数(没有返回值的情况可以省略掉返回值)
  */
 var anonyFun2 = fun(){
 
