@@ -26,6 +26,7 @@ class LambdaExample {
         println(sum2)
 
         /**
+         * 打印有名的函数不能像打印匿名函数那样必须要加::, 相当于是使用函数的引用
          * 打印出sum1方法的类型
          * 输出:
          * function sum1 (Kotlin reflection is not available)
