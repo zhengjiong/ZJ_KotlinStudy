@@ -26,6 +26,10 @@ class LambdaExample {
         println(sum2)
 
         /**
+         * 自己总结:
+         * ::就是使用函数的引用
+         * ::println就是使用函数println的引用, 相当于就是把函数当做参数来传递
+         *
          * 打印有名的函数不能像打印匿名函数那样必须要加::, 相当于是使用函数的引用
          * 打印出sum1方法的类型
          * 输出:
@@ -72,6 +76,10 @@ class LambdaExample {
          * forEach传入的lambda表达式的类型是: (T) -> Unit
          * println的方法类型是(Any) -> Unit,
          * 所以可以用reference::写法
+         *
+         * 自己总结:
+         * ::就是使用函数的引用
+         * ::println就是使用函数println的引用, 相当于就是把函数当做参数来传递
          */
         args.forEach(::println)
 
