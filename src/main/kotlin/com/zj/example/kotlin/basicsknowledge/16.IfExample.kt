@@ -40,6 +40,7 @@ class IfExample {
         var a = 1
         var b = 2
 
+        //if表达式，分支最后一行是返回的值
         var max = if (a > b) a else b
 
         println(max)//2
@@ -66,7 +67,7 @@ class IfExample {
     }
 
     /**
-     * if分支可以作为块，最后一个表达式是该块的值
+     * if表达式，分支最后一行是返回的值
      *
      * 如果使用If作为表达式而不是声明(例如，返回其值或将其赋值给一个变量)，表达式必须带有 else 分支。
      *
