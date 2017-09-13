@@ -13,7 +13,10 @@ fun main(args: Array<String>) {
 
     var o = ForExample3(arrayOfInt)
 
-    for (i in o.iterator()) {
+    /**
+     * 只要o对象实现了iterator方法, 就可以使用in来编译该对象
+     */
+    for (i in o) {
         println(i)
     }
 }

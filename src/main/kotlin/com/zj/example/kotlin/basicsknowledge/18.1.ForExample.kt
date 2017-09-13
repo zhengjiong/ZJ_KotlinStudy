@@ -13,6 +13,9 @@ fun main(args: Array<String>) {
 
     var o = ForExample2(arrayOfInt)
 
+    /**
+     * 只要o对象实现了iterator方法, 就可以使用in来编译该对象
+     */
     for (i in o) {
         println(i)
     }
@@ -27,7 +30,7 @@ fun main(args: Array<String>) {
  * 如果不想用系统提供的iterator, 看18.2ForExample
  */
 class ForExample2(var args: Array<Int>) {
-    operator fun iterator(): MyIterator {
+    operator fun iterator(): MyIterator  {
         return MyIterator(args.iterator())
     }
 }
