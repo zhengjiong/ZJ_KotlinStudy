@@ -47,11 +47,20 @@ class FunctionExample函数 {
     }
 
     /**
-     * 匿名函数(lambda表达式写法)
+     * sayHi4用lambda表达式来写
+     */
+    var sayHi41 = {->
+        println("Hi zhengjiong")
+    }
+
+    /**
+     * 匿名函数(lambda表达式写法), 最后一个参数如果是lambda表达式
+     * 可以去掉()
      */
     var sayHi5 = { name: String ->
         println("Hi $name")
     }
+
 
 
     /**
