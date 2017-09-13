@@ -23,8 +23,9 @@ class WhenExample {
         when (x) {
             convertString(x) -> println("convertString")//表达convertString(x)执行的结果和x相等
             is String -> println("x is String")
-            is Int -> println("x is Int")
+            is Int-> println("x is Int")
             1 -> println("x = 1")//如果进入了上面的is Int将不会再进入这一行
+            is Int, 1 -> println("is int && x=1")
             in 1..10 -> println("in 1..10")
             !in 1..10 -> println("in 1..10")
             else -> {
@@ -55,6 +56,12 @@ class WhenExample {
         }
         println(x)
 
-
+        //when后面也可以不加(a)
+        var y = when{
+            a is String -> "y is string"
+            else -> {
+                "else"
+            }
+        }
     }
 }
