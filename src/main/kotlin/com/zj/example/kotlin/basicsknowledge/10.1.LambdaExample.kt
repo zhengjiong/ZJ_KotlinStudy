@@ -1,9 +1,11 @@
 package com.zj.example.kotlin.basicsknowledge
 
 /**
- * Created by zhengjiong
- * date: 2017/9/12 21:39
+ *
+ * CreateTime: 17/9/12  18:20
+ * @author 郑炯
  */
+
 
 fun main(args: Array<String>){
     var example = LambdaExample2()
