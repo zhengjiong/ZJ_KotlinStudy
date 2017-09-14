@@ -31,7 +31,8 @@ fun main(args: Array<String>) {
 /**
  * 参考系统提供的Array得知如果想要遍历一个class, 需要该class实现下面这个方法
  * public operator fun iterator(): Iterator<T>
- * 然后Iterator需要实现next和hasNext方法
+ * 然后Iterator需要实现next和hasNext方法, 如果是继承系统的Iterator就重写next和hasNext方法,
+ * 如果不继承就自己实现next和hasNext方法
  *
  * 像之前提到的， for 可以对任何提供的迭代器的变量进行迭代，比如：
  * -- 有一个 iterator() 成员函数或扩展函数，其返回类型要
@@ -65,6 +66,7 @@ class MyIterator3(var array: Array<Int>) : Iterator<Int> {
     override fun next() = try {
         array[index++]
     } catch (e: ArrayIndexOutOfBoundsException) {
-        index -= 1; throw NoSuchElementException(e.message)
+        index -= 1
+        throw NoSuchElementException(e.message)
     }
 }
