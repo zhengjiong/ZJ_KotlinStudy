@@ -33,7 +33,7 @@ class ForWhileExample {
      * 2 | 3
      */
     fun test2(args: IntArray) {
-        var iterable = args.withIndex()
+        var iterable = args.withIndex()//返回一个Iterable对象, Iterable对象查看源码得知实现了iterator()方法
         for ((index, value) in iterable) {
             println("$index | $value")
         }

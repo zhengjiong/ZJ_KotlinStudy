@@ -24,7 +24,7 @@ fun main(vararg args: String) {
     var result = try {
         0 / 0
     } catch (e: ArithmeticException) {
-        0
+        0//返回值0
     } finally {
         //注意finally是不会返回值的
         1
