@@ -23,7 +23,7 @@ class InFixExample{
 
 
     /**
-     * infix是中缀标签, 在方法只有一个的时候可以使用
+     * infix是中缀标签, 在方法只有一个参数的时候可以使用
      */
     infix fun on(x: Int): Boolean{
         return true
