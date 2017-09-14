@@ -28,6 +28,13 @@ fun main(args: Array<String>) {
  *
  *
  * 如果不想用系统提供的iterator, 看18.2ForExample
+ *
+ * 像之前提到的， for 可以对任何提供的迭代器的变量进行迭代，比如：
+ * -- 有一个 iterator() 成员函数或扩展函数，其返回类型要
+ * -- 有一个 next() 成员函数或扩展函数, 并且
+ * -- 有一个返回 Boolean 的 hasNext() 成员函数或扩展函数。
+ * 这三个函数都需要标记为运算符.
+
  */
 class ForExample2(var args: Array<Int>) {
     operator fun iterator(): MyIterator  {
