@@ -25,7 +25,7 @@ class WhenExample {
             is String -> println("x is String")
             is Int-> println("x is Int")
             1 -> println("x = 1")//如果进入了上面的is Int将不会再进入这一行
-            is Int, 1 -> println("is int && x=1")
+            is Int, 1 -> println("is int && x=1")//如果想要两个条件可以用逗号隔开
             in 1..10 -> println("in 1..10")
             !in 1..10 -> println("in 1..10")
             else -> {
