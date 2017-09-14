@@ -45,14 +45,14 @@ private class A{
     //不能这样设置, 如果要设置为null必须在前面加?
     //var b:String = null
 
-    //告诉编译器b的值我们之后自己来初始化,如果自己不初始化, 变会报错
+    //告诉编译器b的值我们之后自己来初始化,如果自己不初始化, 会报错
     lateinit var b:String
 
     //告诉编译器c的值我们之后自己来初始化
     lateinit var c:X
 
     /**
-     * val因为是final类型的, 所以不能使用lateinit, 编译器会报错可以使用lazy延迟初始化
+     * val因为是final类型的, 所以不能使用lateinit, 编译器会报错,可以使用lazy延迟初始化
      *
      * lazy: 延迟初始化
      * 查看lazy源码得知lazy方法是传入一个参数类型为() -> T 的lambda表达式

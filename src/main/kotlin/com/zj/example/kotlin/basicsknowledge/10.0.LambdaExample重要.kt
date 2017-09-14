@@ -133,12 +133,21 @@ class LambdaExample {
     }
 
     /**
+     * 匿名函数
+     */
+    val printHello1 = fun(){
+        println("hello2")
+    }
+
+    /**
      * () -> Unit
      * 匿名函数(没有参数,并且没有返回值可以省略掉fun())
      */
-    val printHello = {
+    val printHello2 = {
         println("hello")
     }
+
+
 
     //匿名函数
     var int2Long = fun(args: Int) = args.toLong()

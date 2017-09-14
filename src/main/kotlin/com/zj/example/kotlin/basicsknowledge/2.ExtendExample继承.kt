@@ -20,7 +20,7 @@ open class Animal2(open val name:String) {
 class Cat2(name: String, val age: Int) : Animal2(name) {
 
 }
-
+//重写父类的字段需要加override, (见Cat3)
 class Cat3(override val name: String, val age: Int) : Animal2(name) {
 
 }

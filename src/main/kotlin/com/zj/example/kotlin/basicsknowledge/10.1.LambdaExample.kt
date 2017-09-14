@@ -16,6 +16,9 @@ fun main(args: Array<String>){
 
 class LambdaExample2 {
 
+    /**
+     * action参数为一个lambda表达式
+     */
     fun test1(action: (Int, Int) -> Unit) {
         action.invoke(1, 2)
     }
