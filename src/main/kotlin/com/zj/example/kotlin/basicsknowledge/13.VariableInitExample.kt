@@ -51,6 +51,9 @@ private class A{
     //告诉编译器c的值我们之后自己来初始化
     lateinit var c:X
 
+    //这样是会报错的, Int, Long, Double不允许使用lateinit
+    //lateinit var z:Int
+
     /**
      * val因为是final类型的, 所以不能使用lateinit, 编译器会报错,可以使用lazy延迟初始化
      *
