@@ -12,7 +12,7 @@ fun main(vararg args: String) {
     a.hello()
 }
 
-interface AInterface{
+private interface AInterface{
     /**
      * 在接口中定义一个属性, 这里不需要初始化
      */
@@ -32,7 +32,7 @@ interface AInterface{
  * 方法1:
  * 在构造方法中重写该属性字段
  */
-class AClass(override var x: Int) : AInterface{
+private class AClass(override var x: Int) : AInterface{
 
 }
 
@@ -40,7 +40,7 @@ class AClass(override var x: Int) : AInterface{
  * 方法2:
  * 在类内部重写该字段
  */
-class A2Class : AInterface{
+private class A2Class : AInterface{
     //需要初始化
     override var x: Int = 0
 }
@@ -49,7 +49,7 @@ class A2Class : AInterface{
  * 方法3:
  * 在类内部重写该字段
  */
-class A3Class: AInterface{
+private class A3Class: AInterface{
     /**
      * 如果不想初始化需要这样写,还没搞懂,以后再看
      */
