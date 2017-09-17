@@ -1,0 +1,57 @@
+package com.zj.example.kotlin.basicsknowledge
+
+/**
+ * 数据类
+ * Created by zhengjiong
+ * date: 2017/9/17 22:14
+ */
+
+data class Country(val id: Int, val name: String)
+
+fun main(args: Array<String>) {
+    dateClassTest1()
+    dateClassTest2()
+}
+
+fun dateClassTest1(){
+    var c = Country(1, "中国")
+
+    //输出:Country(id=1, name=中国)
+    println(c)
+
+    /**
+     * 输出:
+     * 1
+     * component1代表第一个参数
+     * component2代表第二个参数
+     */
+    println(c.component1())
+    println(c.component2())
+}
+
+fun dateClassTest2(){
+    var args = arrayOf("a", "b", "c")
+
+    /**
+     * 查看源码得知args.withIndex返回的参数类型是一个data class (IndexedValue)
+     * data class 可以使用(x, y)这样的形式来获取值
+     */
+    for ((x, y) in args.withIndex()) {
+        println("$x | $y")
+    }
+}
+
+/**
+ * 根据dateClassTest2得知, data class可以使用(x, y)这样的形式来获取值
+ */
+fun dateClassTest3(){
+    var c = Country(1, "中国")
+
+    var(x, y)= c
+
+    /**
+     * 输出:
+     * 1 - 中国
+     */
+    println("$x - $y")
+}
