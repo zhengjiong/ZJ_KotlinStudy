@@ -7,11 +7,12 @@ package com.zj.example.kotlin.basicsknowledge
 
 
 private abstract class AbstractA2 {
-    lateinit var arg1: String
+    //加了open就可以被子类重写
+    open lateinit var arg1: String
 }
 
 private interface InterfaceA2 {
-    var arg2: Int
+    var arg2: Int//不需要加open, 默认就是open的
 }
 
 private interface InterfaceB2 {
@@ -24,4 +25,18 @@ private interface InterfaceB2 {
  */
 private class AImpl2(override var arg2: Int) : AbstractA2(), InterfaceA2, InterfaceB2 {
 
+}
+
+/**
+ * 也可以重写抽象类的属性,前提是抽象类中的属性是open的
+ */
+private class AImpl3(override var arg1: String, override var arg2: Int) : AbstractA2(), InterfaceA2, InterfaceB2 {
+
+}
+
+/**
+ * 也可以重写抽象类的属性,前提是抽象类中的属性是open的
+ */
+private class AImpl4(override var arg2: Int) : AbstractA2(), InterfaceA2, InterfaceB2 {
+    override lateinit var arg1: String
 }
