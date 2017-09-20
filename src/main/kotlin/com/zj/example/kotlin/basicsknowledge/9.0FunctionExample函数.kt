@@ -61,6 +61,8 @@ class FunctionExample函数 {
         println("Hi $name")
     }
 
+    var sayHi6 = println("Hi zhengjiong")
+
 
 
     /**
@@ -86,6 +88,7 @@ class FunctionExample函数 {
     }
 
     /**
+     * 不使用lambda表达式
      * 输出结果:
      * it is a
      * it is c
@@ -96,7 +99,7 @@ class FunctionExample函数 {
 
         arrayofStr.forEach(fun(element: String) {
             if (element == "b") {
-                return;
+                return//这里return相当于只return里面这个fun函数, 循环还可以继续执行下去相当于是break
             }
             println("it is $element")
         })
