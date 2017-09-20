@@ -48,12 +48,12 @@ class LambdaExample {
          * 1.把lambda表达式当成参数传入的完整写法
          */
         args.forEach({ it: Int ->
-            println(args)
+            println(it)
         })
 
         /**
          * 2.lambda表达式简写(第1步)
-         * 如果参数最后一个是lambda表达式, {}可以提出来放在()的后面
+         * 如果最后一个参数是lambda表达式, {}可以提出来放在()的后面
          *
          */
         args.forEach() { it: Int ->
