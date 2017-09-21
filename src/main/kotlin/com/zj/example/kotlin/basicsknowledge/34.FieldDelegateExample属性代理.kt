@@ -46,6 +46,7 @@ class FieldDelegateExample {
  * val只需要实现getValue
  */
 class Delegate1 {
+    //这里名字可以不叫value, 但是下面必须用getValue和setValue并且加operator
     private var value: String? = null
 
     /**

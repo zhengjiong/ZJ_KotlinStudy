@@ -18,7 +18,7 @@ fun main(vararg args: String) {
 
 /**
  *
- * 和接口属性一样, 扩展属性这样写会提示报错:
+ * 扩展属性这样写会提示报错:
  * Extension property must have accessors or be abstract
  * 所以
  */
@@ -30,7 +30,7 @@ val String.a: Int
     get() = this.length
 
 /**
- * 和接口属性一样,扩展属性var必须加get和set方法不然会报错:
+ * 扩展属性var必须加get和set方法不然会报错:
  *  property must be initial
  */
 var String.b: Int
