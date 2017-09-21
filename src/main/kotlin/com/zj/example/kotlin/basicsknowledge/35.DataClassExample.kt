@@ -1,7 +1,10 @@
 package com.zj.example.kotlin.basicsknowledge
 
 /**
- * 数据类
+ * 数据类: 是一个final类型的class, 而且每个属性也是final, 而且没有无参的构造函数
+ * 如果要解决这个问题可以使用:allOpen和noArg插件,用了之后类就不是final类型了,
+ * 也会有一个无参的构造方法
+ *
  * Created by zhengjiong
  * date: 2017/9/17 22:14
  */
