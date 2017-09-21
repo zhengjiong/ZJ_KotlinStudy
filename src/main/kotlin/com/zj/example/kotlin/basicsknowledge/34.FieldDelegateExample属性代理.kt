@@ -33,10 +33,11 @@ class FieldDelegateExample {
         "hello delegate"
     }
 
+    //val只需要实现getValue
     val y: String by Delegate1()
 
     /**
-     * var需要Delegate1实现setValue方法
+     * var需要Delegate1实现setValue,getValue方法
      */
     var z: String by Delegate1()
 }
