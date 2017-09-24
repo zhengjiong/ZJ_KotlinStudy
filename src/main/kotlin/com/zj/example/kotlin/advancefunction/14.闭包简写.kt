@@ -37,7 +37,7 @@ class BiBaoSimple{
     }
 
     /**
-     * 3.完再进一步简写
+     * 3.再进一步简写
      */
     fun add3(x: Int) = fun(y: Int) = x + y
 
