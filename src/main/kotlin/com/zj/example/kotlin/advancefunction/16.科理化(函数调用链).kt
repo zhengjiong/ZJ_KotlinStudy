@@ -3,7 +3,7 @@ package com.zj.example.kotlin.advancefunction
 import java.io.OutputStream
 
 /**
- * 科理化(函数调用链)
+ * currying(科理化) - 函数调用链
  * 函数科理化就是把函数由多个参数的一个函数变为一系列单参数的函数的变换
  *
  * CreateTime: 17/9/25  09:38

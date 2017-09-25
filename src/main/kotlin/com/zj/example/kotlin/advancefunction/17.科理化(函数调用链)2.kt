@@ -1,6 +1,11 @@
 package com.zj.example.kotlin.advancefunction
 
 /**
+ * currying(科理化) - 函数调用链
+ *
+ * 重要:
+ * 使用自定义的currying方法来实现传递一个方法引用自动返回该方法的currying方法,
+ * 这样就不用每个方法都写一个currying的方法
  *
  * CreateTime: 17/9/25  15:46
  * @author 郑炯
@@ -9,13 +14,30 @@ package com.zj.example.kotlin.advancefunction
 
 fun main(vararg args: String) {
     /**
+     * 1.普通函数实现currying的方式
      * ::xyzAddNormal代表xyzAddNormal这个函数的引用
+     * 普通函数如果想要调用扩展的方法需要加::代表使用该函数的引用,引用才能.出方法
      */
     println(::xyzAddNormal.curried()(1)(2)(3))
+
+    /**
+     * 2.匿名函数实现currying的方式
+     * 不需要加::, 可以直接点出方法, 因为匿名函数是var本来就是一个引用
+     */
+    println(vXyzAdd.curried()(1)(2)(3))
 }
 
+/**
+ * 普通函数
+ */
 fun xyzAddNormal(x: Int, y: Int, z: Int): String = "x=$x | y=$y | z=$z"
 
+/**
+ * 匿名函数
+ */
+var vXyzAdd = { x: Int, y: Int, z: Int ->
+    "x=$x | y=$y | z=$z"
+}
 
 /**
  *
@@ -29,5 +51,5 @@ fun xyzAddNormal(x: Int, y: Int, z: Int): String = "x=$x | y=$y | z=$z"
 fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried()
         = fun(p1: P1)
         = fun(p2: P2)
-        = fun(p3: P3)
-        = this(p1, p2, p3)
+                = fun(p3: P3)
+                        = this(p1, p2, p3)
