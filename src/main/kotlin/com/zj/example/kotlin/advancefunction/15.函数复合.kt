@@ -87,6 +87,15 @@ infix fun <P1, P2, R> Function1<P1, P2>.simpleAddAndThen(action: (P2) -> R): (P1
  * 去掉simpleAddAndThen2函数的返回值类型,lambda表达式作为返回的类型, lambda表达式就告诉了传入参数和返回类型
  */
 infix fun <P1, P2, R> Function1<P1, P2>.simpleAddAndThen2(action: (P2) -> R) = { x: P1 ->
-    println("x"+x)
+    println("x" + x)
     action.invoke(this.invoke(x))
+}
+
+/**
+ * compose和andThen执行顺序刚好相仿:
+ * andThen是:g(f(x))
+ * compose是:f(g(x))
+ */
+infix fun <P1, P2, R> Function1<P2, R>.composeAddAndThen(action: (P1) -> P2) = { x: P1 ->
+    this.invoke(action.invoke(x))
 }
