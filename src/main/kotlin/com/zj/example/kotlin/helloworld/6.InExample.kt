@@ -6,8 +6,8 @@ package com.zj.example.kotlin.helloworld
  * @author 郑炯
  */
 
-val x = 10
-val y = 10
+private val x = 10
+private val y = 10
 
 fun main(args: Array<String>) {
 
