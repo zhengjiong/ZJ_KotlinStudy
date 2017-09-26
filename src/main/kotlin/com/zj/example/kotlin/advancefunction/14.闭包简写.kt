@@ -19,7 +19,7 @@ fun main(vararg args: String) {
     println(BiBaoSimple().add(1)(2))//3
 }
 
-class BiBaoSimple{
+class BiBaoSimple {
     /**
      * 1.闭包函数完整写法
      */
@@ -37,14 +37,26 @@ class BiBaoSimple{
     }
 
     /**
-     * 3.再进一步简写
+     * 3.最终简写(函数方式)
+     * add3的返回值相当于是后面第一个函数(fun(y:Int)),
+     * 然后fun(y:Int)的返回值就是后面的x+y,所以就是int(如果只有一行
+     * 代码就可以这样写如果还有其他代码就只能用4的形式必须用{}括起来)
      */
     fun add3(x: Int) = fun(y: Int) = x + y
 
     /**
-     * 4.最终简写,add4的返回值相当于是后面的表达式
+     * 4.最终简写(函数方式,有多行代码的情况下)
      */
-    fun add4(x: Int) = { y: Int -> x + y }
+    fun add4(x: Int) = fun(y: Int): Int {
+        println("x=$x  |  y=$y")
+        return x + y//这里不是lambda表达式,所以必须加return
+    }
+
+    /**
+     * 5.最终简写(lambda方式)
+     * add4的返回值相当于是后面的表达式
+     */
+    fun add5(x: Int) = { y: Int -> x + y }
 
 
     /**
@@ -72,12 +84,17 @@ class BiBaoSimple{
     var anonyAdd3 = fun(x: Int): (Int) -> Int = fun(y: Int): Int = x + y
 
     /**
-     * 4.匿名闭包函数进一步简写
+     * 4.匿名闭包函数最终简写(函数方式)
      */
-    var anonyAdd4 = { x: Int -> fun(y: Int): Int = x + y }
+    var anonyAdd4 = fun(x: Int) = fun(y: Int) = x + y
 
     /**
-     * 5.匿名闭包函数最终简写
+     * 5.匿名闭包函数进一步简写(lambda方式)
      */
-    var anonyAdd5 = { x: Int -> { y: Int -> x + y } }
+    var anonyAdd5 = { x: Int -> fun(y: Int): Int = x + y }
+
+    /**
+     * 6.匿名闭包函数方式最终简写(lambda方式)
+     */
+    var anonyAdd6 = { x: Int -> { y: Int -> x + y } }
 }
