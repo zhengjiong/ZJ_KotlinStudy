@@ -51,5 +51,5 @@ var vXyzAdd = { x: Int, y: Int, z: Int ->
 fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried()
         = fun(p1: P1)
         = fun(p2: P2)
-                = fun(p3: P3)
-                        = this(p1, p2, p3)
+        = fun(p3: P3)
+        = this(p1, p2, p3)

@@ -22,8 +22,8 @@ fun main(args: Array<String>) {
 
 /**
  * 1.函数调用链完整写法
- * xyzAdd返回值是(Int) -> (Int) -> String,
- * 传入的参数是Int类型, 返回值是(Int) -> String
+ * xyzAddcan返回值是(Int) -> (Int) -> String,
+ * 传入的参数是Int类型, 返回值是函数(Int) -> (Int) -> String
  */
 fun xyzAdd(x: Int): (Int) -> (Int) -> String {
     return fun(a: Int): (Int) -> String {
