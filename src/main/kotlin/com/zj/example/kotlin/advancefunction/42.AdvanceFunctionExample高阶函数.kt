@@ -1,4 +1,4 @@
-package com.zj.example.kotlin.basicsknowledge
+package com.zj.example.kotlin.advancefunction
 
 /**
  * 有3种引用函数的方式:
@@ -43,7 +43,7 @@ fun main(vararg args: String) {
      */
     //args.forEach (PdfPrinter::println)
 
-    //args.forEach (PdfPrinter::println2)//报错原因不明, 应该还是要使用实例来调用才行 ,看PdfPrinter.println2
+    //args.forEach (PdfPrinter::println2)//报错原因不明(已找到原因看2.高阶函数-参数类型.kt), 应该还是要使用实例来调用才行 ,看PdfPrinter.println2
 
 
     /**
@@ -65,8 +65,6 @@ fun String.isNotEmpty2(): Boolean = length > 0
  * 这样相当于是两个参数, 一个字符串本身, 一个b:Int参数, 所以上面要报错
  */
 fun String.isNotEmpty3(b:Int): Boolean = length > 0
-
-fun String.isNotEmpty4(b:Int): Boolean = length > 0
 
 /**
  * 这样写上面46行也要报错, 原因不明, 应该还是要使用实例来调用才行
