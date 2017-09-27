@@ -5,6 +5,8 @@ import java.nio.charset.Charset
 
 /**
  * 偏函数
+ * 1.偏函数的概念:传入部分参数得到的新的函数
+ * 2.体会和currying的不同
  *
  * CreateTime: 17/9/26  10:15
  * @author 郑炯
@@ -21,11 +23,13 @@ fun main(vararg args: String) {
     log2("HelloWorld")
 
 
-
+    //普通函数方式
     println(makeString("郑炯".toByteArray(), charset("UTF-8")))
 
+    //1.偏函数方式调用(匿名函数),一般情况下使用匿名方式
     println(makeStringToGBK("郑炯".toByteArray()))
 
+    //2.偏函数方式调用(函数)
     println(makeStringToGBK2("郑炯2".toByteArray()))
 }
 
