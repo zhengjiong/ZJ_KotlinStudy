@@ -33,7 +33,7 @@ private class Cat2_1 : Animal2 {
      * 是在下面的次级构造函数中初始化(包含每一个次级构造函数),不然编译器会报错,
      * 或者加上get方法也是可以的(见Cat2_2)
      */
-    var age: Int
+    var age: Int//下面有次级构造函数, 这里可以不用初始化
 
     /**
      * 对于非基本类型的var属性字段, 可以用lateinit
