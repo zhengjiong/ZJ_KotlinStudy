@@ -1,64 +1,94 @@
 package com.zj.example.kotlin.advancefunction
 
 /**
+ * 有3种引用函数的方式:
  *
- * CreateTime: 17/9/27  17:34
- * @author 郑炯
+ * 1.包级函数直接使用::, 比如::println
+ *
+ * 2.扩展函数引用, 比如String::isNotEmpty
+ *
+ * 3.实例额函数引用, 比如PdfPrinter()::println
+ *
+ * Created by zhengjiong
+ * date: 2017/9/23 8:43
  */
 
-
 fun main(vararg args: String) {
-    var obj1 = AdvanceFunctionTest2()
 
-    obj1.test1()
-}
+    /**
+     * prinln是包级函数不需要加前面的类名
+     */
+    args.forEach(::println)
 
-class AdvanceFunctionTest2 {
-    fun test1() {
-        //arr1类型为Arraylist<String>
-        var arr1 = arrayListOf("a", "", "b", "c", "")
+    val helloWorld = Hello::world
 
-        //arr2类型为Arraylist<Char>
-        var arr2 = arrayListOf('a', 'b', 'C')
+    /**
+     * 重要:
+     * 1.isNotEmpty是定义在String内部的,不是包级函数所以需要加String类名,
+     * 2.filter的参数类型是fun CharSequence.isNotEmpty(): Boolean,
+     * 而isNotEmpty的参数类型是(): Boolean, 和filter的参数类型并不一样,
+     * 那为什么也可以这样传递呢?原因就是CharSequence.isNotEmpty()这种扩展
+     * 方法形式的调用相当于传递了他的实例本身, 也就是CharSequence也作为第一个
+     * 参数传递了进去,相当于是这样的: fun isNotEmpty(c:CharSequence): Boolean
+     * 所以参数就匹配上了!
+     */
+    args.filter(String::isNotEmpty)
+    args.filter(String::isNotEmpty2)
+    //args.filter(String::isNotEmpty3)//报错, 具体看isNotEmpty3方法
+    args.filter(String::isNullOrBlank)
 
-        //arr3类型为Arraylist<PdfPrinter3>
-        var arr3 = arrayListOf(PdfPrinter3(), PdfPrinter3(), PdfPrinter3())
+    /**
+     * 重要:
+     * 要使用实例来调用, 这样是错误的,
+     */
+    //args.forEach (PdfPrinter::println)
 
-        /**
-         * filter传入的参数类型是: predicate: (String) -> Boolean,
-         * 但是isNotEmpty方法的类型是()-> Boolean,和filter并不匹配,但是为什么也可以传呢?
-         * 答案: isNotEmpty是一个扩展方法, 相当于默认传递了一个参数, 参数类型就是String类型, 所以可以传入.
-         */
-        arr1.filter(String::isNotEmpty)
+    //args.forEach (PdfPrinter::println2)//报错原因不明(已找到原因看2.高阶函数-参数类型.kt), 应该还是要使用实例来调用才行 ,看PdfPrinter.println2
 
-        arr2.filter(Char::isUpperCase)
 
-        /**
-         * 用PdfPrinter3的实例来获取println1方法,println1方法的参数类型和filter一致
-         */
-        arr1.filter(PdfPrinter3()::println1)
+    /**
+     * 这里需要用PdfPrinter的实例去调用println
+     */
+    //args.forEach (PdfPrinter::println)
+    args.forEach(PdfPrinter()::println)
 
-        /**
-         * 重要:
-         * 1.PdfPrinter3::println2获取到的函数类型为: (PdfPrinter3) -> Boolean
-         * 2.filter要求传递的函数类型为(T) -> Boolean, 可以推到出T为PdfPrinter3所以
-         * filter传入的参数类型为:(PdfPrinter3) -> Boolean,所以和PdfPrinter3::println2相匹配!
-         *
-         */
-        arr3.filter(PdfPrinter3::println2)
-    }
 }
 
 /**
- * 给PdfPrinter3扩展一个方法println2, 默认会传递一个PdfPrinter3对象作为参数,
- * 该函数的类型为: (PdfPrinter3) -> Boolean
+ * 扩展函数,相当于传递了一个自身实例的参数,
+ * 相当于这样:
+ * fun isNotEmpty2(c:CharSequence): Boolean = c.length > 0
  */
-fun PdfPrinter3.println2(): Boolean {
-    return true
+fun String.isNotEmpty2(): Boolean = length > 0
+
+/**
+ * 这样相当于是两个参数, 一个字符串本身, 一个b:Int参数, 所以上面要报错
+ */
+fun String.isNotEmpty3(b:Int): Boolean = length > 0
+
+/**
+ * 这样写上面46行也要报错, 原因不明, 应该还是要使用实例来调用才行
+ */
+fun PdfPrinter.println2(): Unit = println("")
+
+class PdfPrinter {
+    fun println(any: Any?) {
+        //这里要调用kotlin的println方法, 不然会调用同名的自身println
+        kotlin.io.println(any)
+    }
 }
 
-class PdfPrinter3 {
-    fun println1(args: Any): Boolean {
-        return true
+class PdfPrinter2 {
+    val length = 0
+
+    fun println(any: Any?) {
+        //这里要调用kotlin的println方法, 不然会调用同名的自身println
+        kotlin.io.println(any)
+    }
+}
+
+class Hello {
+    fun world() {
+        println("hello world")
     }
 }
