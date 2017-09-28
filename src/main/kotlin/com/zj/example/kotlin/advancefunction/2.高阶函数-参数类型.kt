@@ -20,15 +20,13 @@ fun main(vararg args: String) {
      */
     args.forEach(::println)
 
-    val helloWorld = Hello::world
-
     /**
      * 重要:
-     * 1.isNotEmpty是定义在String内部的,不是包级函数所以需要加String类名,
+     * 1.isNotEmpty是String的扩展函数,不是包级函数所以需要加String类名,
      * 2.filter的参数类型是fun CharSequence.isNotEmpty(): Boolean,
      * 而isNotEmpty的参数类型是(): Boolean, 和filter的参数类型并不一样,
      * 那为什么也可以这样传递呢?原因就是CharSequence.isNotEmpty()这种扩展
-     * 方法形式的调用相当于传递了他的实例本身, 也就是CharSequence也作为第一个
+     * 方法形式的调用相当于传递了他的实例本身(具体为什么看:1.高阶函数), 也就是CharSequence也作为第一个
      * 参数传递了进去,相当于是这样的: fun isNotEmpty(c:CharSequence): Boolean
      * 所以参数就匹配上了!
      */
@@ -84,11 +82,5 @@ class PdfPrinter2 {
     fun println(any: Any?) {
         //这里要调用kotlin的println方法, 不然会调用同名的自身println
         kotlin.io.println(any)
-    }
-}
-
-class Hello {
-    fun world() {
-        println("hello world")
     }
 }

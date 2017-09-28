@@ -21,12 +21,19 @@ fun main(vararg a: String) {
      */
     var testFunction1 = AdvanceFunctionTest1()::test
     var testFunction2 = AdvanceFunctionTest1::test
+
     println(testFunction1)
     println(testFunction2)
 
 
     testFunction1.invoke()
+
+
+    /**
+     * 重要:这里解释了为什么传递了一个自身的实例
+     */
     testFunction2.invoke(AdvanceFunctionTest1())//需要传入对象的引用
+    testFunction2(AdvanceFunctionTest1())//需要传入对象的引用
 
 
     println("------------------------")

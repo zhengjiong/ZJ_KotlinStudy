@@ -27,7 +27,8 @@ class AdvanceFunctionTest2 {
         /**
          * filter传入的参数类型是: predicate: (String) -> Boolean,
          * 但是isNotEmpty方法的类型是()-> Boolean,和filter并不匹配,但是为什么也可以传呢?
-         * 答案: isNotEmpty是一个扩展方法, 相当于默认传递了一个参数, 参数类型就是String类型, 所以可以传入.
+         * 答案: String::isNotEmpty这种调用方法(类名.方法), 相当于默认传递了一个参数, 参数类型就是类名的类型, 所以可以传入.
+         * (具体为什么看:1.高阶函数)
          */
         arr1.filter(String::isNotEmpty)
 
@@ -46,19 +47,30 @@ class AdvanceFunctionTest2 {
          *
          */
         arr3.filter(PdfPrinter3::println2)
+        arr3.filter(PdfPrinter3::println3)
+
+
+
+        println(PdfPrinter3::println2 is Function1<*, *>);//true
+        println(PdfPrinter3::println3 is Function1<*, *>);//true
     }
 }
 
 /**
  * 给PdfPrinter3扩展一个方法println2, 默认会传递一个PdfPrinter3对象作为参数,
  * 该函数的类型为: (PdfPrinter3) -> Boolean
+ * println(PdfPrinter3::println2 is Function1<*, *>);//输出:true
  */
-fun PdfPrinter3.println2(): Boolean {
+fun PdfPrinter3.println3(): Boolean {
     return true
 }
 
 class PdfPrinter3 {
     fun println1(args: Any): Boolean {
+        return true
+    }
+
+    fun println2(): Boolean {
         return true
     }
 }
