@@ -37,10 +37,11 @@ fun dateClassTest2(){
 
     /**
      * 查看源码得知args.withIndex返回的参数类型是一个data class (IndexedValue)
-     * data class 可以使用(x, y)这样的形式来获取值
+     * data class 可以使用(component1, component2)这样的形式来获取值
+     * component1就是第一个参数, component2就是第二个参数
      */
-    for ((x, y) in args.withIndex()) {
-        println("$x | $y")
+    for ((component1, component2) in args.withIndex()) {
+        println("$component1 | $component2")
     }
 }
 
