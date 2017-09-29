@@ -1,7 +1,7 @@
 package com.zj.example.kotlin.advancefunction
 
 /**
- *
+ * 把集合中的集合提取出来合并为一个集合
  * CreateTime: 17/9/28  11:31
  * @author 郑炯
  */
