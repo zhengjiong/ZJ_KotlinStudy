@@ -44,7 +44,7 @@ fun makeFun(): () -> Unit {
 fun test1(): Iterable<Long> {
     /**
      * Iterable构造函数接收的是一个lambda表达式:() -> Iterator<T>,
-     * 返回一个Iterator类, 所以可以直接返回该类型的一个匿名内部类
+     * 返回一个Iterator接口, 所以可以直接返回实现了该接口的一个匿名内部类
      */
     return Iterable { ->
         object : LongIterator() {

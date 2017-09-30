@@ -11,6 +11,8 @@ fun main(vararg args: String) {
     /**
      * e.findPerson()不为空的时候执行let中的函数,
      * : LetExample.Person可以不写
+     *
+     * 这里let中的参数没返回值为unit的话可以用also, (看17.高阶函数-also.ket)
      */
     e.findPerson()?.let { person: LetExample.Person ->
         /**
