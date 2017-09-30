@@ -14,7 +14,7 @@ fun main(vararg args: String) {
      */
     e.findPerson()?.let { person: LetExample.Person ->
         /**
-         * 如果下面调用想省略person变量,可以用apply(14.高阶函数-apply.kt)
+         * 如果下面调用想省略person变量,可以用apply(14.高阶函数-apply.kt),和with(15.高阶函数-with.kt中的test1())
          */
         println(person.name)
         println(person.age)
