@@ -51,8 +51,9 @@ open class Tag(val name: String) : Node {
         //this.children.add(Tag(this).apply(block))//这样是错误的,this代表String
     }
 
-    //对应+号
+    //unaryPlus对应+号
     operator fun String.unaryPlus(){
+        //这里可以不用加this
         this@Tag.children.add(StringNode(this))
     }
 

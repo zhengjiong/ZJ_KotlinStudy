@@ -22,13 +22,22 @@ var anonyFun1 = fun(): Unit {
 /**
  * 匿名函数(没有返回值的情况可以省略掉返回值)
  */
-var anonyFun2 = fun(){
+var anonyFun2 = fun() {
 
 }
 
 /**
- * 匿名函数(没有参数,并且没有返回值可以省略掉fun())
+ * 匿名函数(lambda表达式写法)
+ * () -> Unit
  */
 var anonyFun3 = {
 
+}
+
+/**
+ * 匿名函数(lambda表达式写法)
+ * (x:Int) -> Int
+ */
+var anonyFun4 = { x: Int ->
+    x + 5
 }
