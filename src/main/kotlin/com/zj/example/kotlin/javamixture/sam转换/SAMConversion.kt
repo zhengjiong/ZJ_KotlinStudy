@@ -1,6 +1,4 @@
-package com.zj.example.kotlin.javamixture
-
-import java.util.concurrent.Executors
+package com.zj.example.kotlin.javamixture.sam转换;
 
 /**
  * SAM转换: Single Abstract Method
@@ -8,7 +6,7 @@ import java.util.concurrent.Executors
  * 1.Java的接口, 单一接口方法
  * 2.Kotlin中的接口暂时不支持(只能使用类型别名的方式)
  *
- * 注意转换后实例的变黄
+ * 注意转换后实例的变化
  *
  * Created by zhengjiong
  * date: 2017/10/2 9:16
