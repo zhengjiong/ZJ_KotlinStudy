@@ -46,7 +46,7 @@ class IfExample {
         println(max)//2
 
         /**
-         * 不能这样写, 这样写变成匿名函数了, 而且这个匿名函数没有任何意义, 也没有返回值
+         * 不能这样写, 这样写变成匿名函数了, 匿名函数的返回值当a>b的时候只字符串,否则则是int
          */
         var max2 = {
             //if (a > b) a else b
@@ -64,6 +64,7 @@ class IfExample {
          *
          */
         println(max2)
+        println(max2())//输出:2
     }
 
     /**
