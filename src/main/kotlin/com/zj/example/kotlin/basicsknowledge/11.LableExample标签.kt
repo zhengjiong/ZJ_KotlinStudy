@@ -9,8 +9,9 @@ package com.zj.example.kotlin.basicsknowledge
 fun main(args: Array<String>) {
     var example = LableExample标签()
     //example.test1()
-    example.test2()
-    //example.test3()
+    //example.test2()
+    example.test2_5()
+    example.test3()
     //example.test4()
     //example.test5()
 }
@@ -55,6 +56,20 @@ class LableExample标签 {
             println("str -> " + str)
         }
 
+        println("end")
+    }
+
+    /**
+     * 输出:
+     * 0
+     */
+    fun test2_5() {
+        (0..2).forEach {
+            if (it == 1) {
+                return
+            }
+            println(it)
+        }
         println("end")
     }
 
