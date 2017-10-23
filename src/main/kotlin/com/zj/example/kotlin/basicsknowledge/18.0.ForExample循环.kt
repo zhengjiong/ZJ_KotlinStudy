@@ -14,6 +14,7 @@ fun main(args: Array<String>) {
 
     //o.test1(arrayOfInt)
     o.test2(arrayOfInt)
+    o.test3(arrayOfInt)
 
 }
 
@@ -36,6 +37,19 @@ class ForWhileExample {
         var iterable = args.withIndex()//返回一个Iterable对象, Iterable对象查看源码得知实现了iterator()方法
         for ((index, value) in iterable) {
             println("$index | $value")
+        }
+    }
+
+    /**
+     * 输出结果:
+     *
+     * 0 | 1
+     * 1 | 2
+     * 2 | 3
+     */
+    fun test3(args: IntArray) {
+        args.forEachIndexed { index, i ->
+            println("$index | $i")
         }
     }
 }
