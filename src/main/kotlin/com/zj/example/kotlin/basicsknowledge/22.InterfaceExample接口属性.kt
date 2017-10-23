@@ -57,7 +57,9 @@ private class A3Class: AInterface{
      * 如果不想初始化需要这样写,还没搞懂,以后再看
      */
     override var x: Int
-        get() = TODO("not implemented") //To change initializer of created properties use File | Settings | File Templates.
+        get() {
+            return 0
+        }
         set(value) {}
 
 
