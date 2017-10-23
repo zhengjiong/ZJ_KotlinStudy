@@ -10,7 +10,7 @@ fun main(args: Array<String>) {
     var example = LableExample标签()
     //example.test1()
     //example.test2()
-    example.test2_5()
+    //example.test2_5()
     example.test3()
     //example.test4()
     //example.test5()
@@ -81,9 +81,18 @@ class LableExample标签 {
      * end
      */
     fun test3() {
-        (0..2).forEach {
+
+
+        //用一个匿名函数替代 lambda 表达式。 匿名函数内部的 return 语句将从该匿名函数自身返回
+        (0..2).forEach(fun(x: Int) {
+            if (x == 1) return
+            println(x)
+        })
+        println("-------------")
+
+        (0..2).forEach zj2@ {
             if (it == 1) {
-                return@forEach
+                return@zj2
             }
             println(it)
         }

@@ -23,7 +23,7 @@ private class Cat2(name: String, val age: Int) : Animal2(name) {
 }
 
 /**
- * 如果类没有主构造函数，那么每个次构造函数必须使用 super 关键字初始化其基类型，
+ * 如果子类没有主构造函数，那么每个次构造函数必须使用 super 关键字初始化其基类型，
  * 或委托给另一个构造函数做到这一点。 注意，在这种情况下，不同的次构造函数可以
  * 调用基类型的不同的构造函数：
  */
@@ -85,7 +85,7 @@ private class Cat2_2 : Animal2 {
     var age: Int
     lateinit var color: String
 
-    constructor(name: String) : super(name) {
+    constructor(name: String) : this(name, 0) {
         this.age = 0
     }
 
