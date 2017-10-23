@@ -29,10 +29,10 @@ private class Operator(op: String) {
 
     init {
         when (op) {
-            "+" -> opFun = { x: Double, y: Double -> x + y }
-            "-" -> opFun = { x: Double, y: Double -> x - y }
-            "*" -> opFun = { x: Double, y: Double -> x * y }
-            "/" -> opFun = { x: Double, y: Double -> x / y }
+            "+" -> opFun = { x, y -> x + y }
+            "-" -> opFun = { x, y -> x - y }
+            "*" -> opFun = { x, y -> x * y }
+            "/" -> opFun = { x, y -> x / y }
             else -> {
                 throw UnsupportedOperationException("不支持该运算符")
             }
