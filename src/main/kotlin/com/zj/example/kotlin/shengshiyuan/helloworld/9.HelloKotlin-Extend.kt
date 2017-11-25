@@ -19,7 +19,7 @@ class HelloKotlin_Extend {
 
     /**
      * 注意:
-     * 在kotlin如果一个类没有primary(主)构造方法, 那他的所有secondary(次)构
+     * 在kotlin中如果一个类没有primary(主)构造方法, 那他的所有secondary(次)构
      * 造方法都必须直接或者间接的调用父类的主构造或者次构造方法!
      */
     class Child2 : Person2 {
