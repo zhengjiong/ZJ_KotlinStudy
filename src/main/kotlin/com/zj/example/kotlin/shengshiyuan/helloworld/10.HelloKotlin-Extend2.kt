@@ -16,14 +16,30 @@ class HelloKotlin_Extend2 {
             println("fruit")
         }
 
-        fun expirationDate(){
+        fun expirationDate() {
             println("1 month")
         }
     }
 
     class Apple : Fruit() {
-        override fun name(){
+        override fun name() {
             println("apple")
         }
     }
+
+    /**
+     * 如果有一个类又继承Orange,但是不想让其能重写name方法,
+     * 可以在name方法前加final, 这样就不能被重写
+     */
+    open class Orange : Fruit() {
+        final override fun name() {
+            println("orange")
+        }
+    }
+
+    /*class OrangeChild : Orange() {
+        override fun name() {
+            println("orange")
+        }
+    }*/
 }
