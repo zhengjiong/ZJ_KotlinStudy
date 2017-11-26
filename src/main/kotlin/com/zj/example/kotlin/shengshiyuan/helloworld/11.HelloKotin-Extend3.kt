@@ -37,7 +37,7 @@ class HelloKotlin_Extend3 {
             println("child2 method")
         }
 
-        override val name: String get() = "child2"
+        override val name: String get() = super.name + "child2"
     }
 
     open class Parent3 {
