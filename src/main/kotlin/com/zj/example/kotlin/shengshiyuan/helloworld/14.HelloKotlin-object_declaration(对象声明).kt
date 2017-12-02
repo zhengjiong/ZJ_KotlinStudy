@@ -6,7 +6,9 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  */
 
 /**
- * object declaration,对象声明,直接声明一个对象
+ * object有两种用法:
+ * 1.object declaration,对象声明,直接声明一个对象
+ * 2.对象表达式, 例如object:OnClickListener{}
  */
 
 fun main(args: Array<String>) {
@@ -15,7 +17,7 @@ fun main(args: Array<String>) {
 
 class HelloKotlin14 {
 
-
+    //对象声明
     //声明了一个MyObject对象
     object MyObject {
         fun method() {
