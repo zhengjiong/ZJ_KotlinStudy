@@ -1,0 +1,22 @@
+package com.zj.example.kotlin.shengshiyuan.helloworld.generics.java.test2;
+
+/**
+ * CreateTime: 18/1/20  15:56
+ *
+ * @author 郑炯
+ */
+public class Plate<T> {
+    private T item;
+
+    public Plate(T t) {
+        item = t;
+    }
+
+    public void set(T t) {
+        item = t;
+    }
+
+    public T get(){
+        return item;
+    }
+}
