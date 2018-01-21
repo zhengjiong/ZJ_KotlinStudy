@@ -12,11 +12,21 @@ public class Plate<T> {
         item = t;
     }
 
+
+
     public void set(T t) {
         item = t;
     }
 
     public T get(){
+        return item;
+    }
+
+    public void add(T t){
+
+    }
+
+    public T plate2(T t) {
         return item;
     }
 }

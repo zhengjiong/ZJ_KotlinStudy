@@ -5,5 +5,6 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.generics.java.test1;
  *
  * @author 郑炯
  */
-public class Fruit {
+public class Fruit extends Food{
 }
+
