@@ -5,7 +5,11 @@ import java.util.List;
 
 /**
  * CreateTime: 18/1/20  15:51
- * 上界<? extends T>不能往里存，只能往外取
+ * 上界通配符<? extends T>不能往里存，只能往外取
+ *
+ * 最后看一下什么是PECS（Producer Extends Consumer Super）原则，已经很好理解了：
+ * 1.频繁往外读取内容的，适合用上界Extends。
+ * 2.经常往里插入的，适合用下界Super。
  *
  * @author 郑炯
  */

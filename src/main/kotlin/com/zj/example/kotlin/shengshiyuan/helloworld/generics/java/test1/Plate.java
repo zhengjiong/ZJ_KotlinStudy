@@ -26,7 +26,6 @@ public class Plate<T> {
 
     }
 
-    public T plate2(T t) {
-        return item;
+    public void addFood(T t) {
     }
 }

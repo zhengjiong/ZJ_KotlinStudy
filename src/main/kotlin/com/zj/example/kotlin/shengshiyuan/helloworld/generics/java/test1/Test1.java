@@ -1,9 +1,14 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld.generics.java.test1;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
- * 上界<? extends T>不能往里存，只能往外取
+ * 上界通配符<? extends T>不能往里存，只能往外取
+ *
+ * 最后看一下什么是PECS（Producer Extends Consumer Super）原则，已经很好理解了：
+ * 1.频繁往外读取内容的，适合用上界Extends。
+ * 2.经常往里插入的，适合用下界Super。
  *
  * CreateTime: 18/1/20  15:44
  *
@@ -14,16 +19,20 @@ public class Test1 {
         test0();
         test1();
         test2();
+        test3();
         test4();
     }
 
-    private static void test0(){
-        Plate<Fruit> p3 = new Plate<>(new Apple());
-        p3.set(new Apple());
-        p3.set(new Fruit());
+    private static void test0() {
+        /**
+         * 没有使用泛型通配符和边界, 可以设置Fruit的子类进去
+         */
+        Plate<Fruit> p1 = new Plate<Fruit>(new Apple());
+        p1.set(new Apple());
+        p1.set(new Fruit());
     }
 
-    private static void test1(){
+    private static void test1() {
         /**
          * 现在我定义一个“水果盘子”，逻辑上水果盘子当然可以装苹果。
          * 但实际上Java编译器不允许这个操作。会报错，“装苹果的盘子”无法转换成“装水果的盘子”。
@@ -42,22 +51,31 @@ public class Test1 {
     }
 
     /**
-     * Plate<？ extends Fruit>和Plate<Apple>最大的区别就是：Plate<？ extends Fruit>是
-     * Plate<Fruit>以及Plate<Apple>的父类. 直接的好处就是，我们可以用“苹果盘子”给“水果盘子”赋值了.
-     * Plate<? super Fruit> p2和Plate<?> p3也都是new Plate<Fruit>()的f父类
+     * Plate<？ extends Fruit>和Plate<Apple>最大的区别就是：
+     * Plate<？ extends Fruit>是Plate<Fruit>以及Plate<Apple>的父类.
+     * 直接的好处就是，我们可以用“苹果盘子”给“水果盘子”赋值了.
+     * Plate<? super Fruit> p2和Plate<?> p3也都是new Plate<Fruit>()的父类
      */
-    private static void test2(){
-        Plate<? extends Fruit> p1 = new Plate<Apple>(new Apple());
-        Plate<? super Fruit> p2 = new Plate<Fruit>(new Apple());//这里后面<>中如果写成Apple是会报错的, 原因看下面p4
-        Plate<?> p3 = new Plate<Apple>(new Apple());
+    private static void test2() {
+        Plate<? extends Fruit> p0 = new Plate<Fruit>(new Apple());//success
+        Plate<? extends Fruit> p1 = new Plate<Apple>(new Apple());//success
 
-        //compile error, 因为? super是下界边界符, 所以后面的<>中的内容要是Fruit或者Fruit的父类才可以
-        //Plate<? super Fruit> p4 = new Plate<Apple>(new Apple());
-        Plate<? super Fruit> p5 = new Plate<Fruit>(new Apple());
-        Plate<? super Fruit> p6 = new Plate<Object>(new Apple());
+        /**
+         * 这里p2可以使用Apple是因为发生了隐式转换,其实相当于:p21。
+         * p2后面的<>里面如果写成Apple是会报错的, 因为p2中只能存放Fruit本身和它的父类, 看下面p4。
+         */
+        Plate<? super Fruit> p2 = new Plate<Fruit>(new Apple());//success,
+        Plate<? super Fruit> p21 = new Plate<Fruit>((Fruit) (new Apple()));//success, Apple被转换层了Fruit
+        Plate<? super Fruit> p22 = new Plate<Food>(new Food());//success
+
+        Plate<?> p3 = new Plate<Apple>(new Apple());            //success
+
+        //p4 compile error, 因为? super是下界边界符, 所以后面的<>中的内容要是Fruit或者Fruit的父类才可以
+        //Plate<? super Fruit> p4 = new Plate<Apple>(new Apple());//compile error
+        Plate<? super Fruit> p5 = new Plate<Object>(new Apple());//success
     }
 
-    private static void test4() {
+    private static void test3() {
         ArrayList<? super Food> list1 = new ArrayList<Food>();
         ArrayList<Food> list2 = new ArrayList<Food>();
         ArrayList<Fruit> list4 = new ArrayList<Fruit>();
@@ -66,14 +84,26 @@ public class Test1 {
         ArrayList<? extends Fruit> list6 = new ArrayList<Fruit>();
         ArrayList<Apple> list7 = new ArrayList<Apple>();
 
-        list1 = list2;//不报错
+        //list5.add(new Object())//error
 
-        //逆变允许set操作, 不允许get操作(除非使用Object来接收)
+        /**
+         * 协变只可以通过构造函数set进值
+         */
+        ArrayList<? extends Food> list8 = new ArrayList<Food>(Arrays.asList(new Food(), new Fruit(), new Apple()));
+        //list8.add(new Food());//error,协变不允许set操作
+
+        list1 = list2;//success, ArrayList<? super Food>是ArrayList<Food>的父类
+
+        /**
+         * 重要:
+         * ? super(逆变)只允许set操作, 不允许get操作(除非使用Object来接收), 因为不知道取出来的对象是
+         * 什么类型, 所以只能用Object来接收。
+         */
         list1.add(new Food());
         list1.add(new Fruit());
         list1.add(new Apple());
-       // Food food1 = list1.get(0);//error,逆变不允许get操作
-        Object food1_1 = list1.get(0);//编译通过,逆变不允许get操作(除非使用Object来接收)
+        // Food food1 = list1.get(0);//error,逆变不允许get操作
+        Object food1_1 = list1.get(0);//success,逆变不允许get操作(除非使用Object来接收)
 
         /**
          * list2.add(new Fruit());这里不报错的原因是因为并不是赋值的操作,
@@ -89,9 +119,9 @@ public class Test1 {
         //list2 = list1;//compile error
         //list2 = list3;//compile error
 
-        list2.add(new Food());
-        list2.add(new Fruit());
-        list2.add(new Apple());
+        list2.add(new Food());//success
+        list2.add(new Fruit());//success
+        list2.add(new Apple());//success
 
         //list5.add(new Food());//compile error
 
@@ -102,7 +132,7 @@ public class Test1 {
         Fruit fruit6 = list6.get(0);//编译通过, 协变不允许set, 只允许get
     }
 
-    private static void test5() {
+    private static void test4() {
         //Plate<？ super Fruit>是Plate<Fruit>的基类，但不是Plate<Apple>的基类。
         Plate<? super Fruit> p1;
 
