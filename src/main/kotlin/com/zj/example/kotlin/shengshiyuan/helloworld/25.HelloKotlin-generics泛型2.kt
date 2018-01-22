@@ -9,7 +9,7 @@ import com.zj.example.kotlin.advancefunction.test1
 
 //协变(covariant)与逆变(controvariant)
 //协变:
-// java用法: * extends Object, 表示可以是继承Any的任何子类
+// java用法: * extends Object, 表示可以是继承Object的任何子类
 // kotlin用法: out, 表示只可以读取该变量, 不可以修改该变量, 也包含java的解释
 
 //逆变:

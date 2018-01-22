@@ -92,6 +92,6 @@ public class Test1 {
         Plate<? super Fruit> fruitPlate4 = new Plate<>(new Food());
         Plate<? super Fruit> fruitPlate5 = new Plate<>(new Fruit());
         //报错,不能放Fruit的子类,  只能放Fruit的父类
-        //Plate<? super Fruit> fruitPlate6 = new Plate<Apple>(new Apple());
+        //Plate<? super Fruit> fruitPlate6 = new Plate<Apple>(new Apple());//compile error
     }
 }

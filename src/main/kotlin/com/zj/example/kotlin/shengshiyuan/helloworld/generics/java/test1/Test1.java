@@ -45,9 +45,11 @@ public class Test1 {
          *
          */
         //打开下面注释就可以看到报错
-        //Plate<Fruit> p1 = new Plate<Apple>(new Apple());
-        //Plate<Food> p2 = new Plate<Apple>(new Apple());
-        //Plate<Apple> p3 = new Plate<Apple>(new Apple());
+        //Plate<Fruit> p1 = new Plate<Apple>(new Apple());      //error
+        //Plate<Food> p2 = new Plate<Apple>(new Apple());       //error
+        //Plate<Apple> p3 = new Plate<Apple>(new Apple());      //error
+
+        Plate<Fruit> p4 = new Plate<Fruit>(new Apple());//success
     }
 
     /**
@@ -127,6 +129,7 @@ public class Test1 {
 
         //list3.add(new Food());//compile error
         //list3.add(new Apple());//compile error
+        list3.set(0, null);   //success, 协变可以set(null), 不可以set其他变量
 
         //list6.add(new Apple());//compile error, 协变不允许set, 只允许get
         Fruit fruit6 = list6.get(0);//编译通过, 协变不允许set, 只允许get
