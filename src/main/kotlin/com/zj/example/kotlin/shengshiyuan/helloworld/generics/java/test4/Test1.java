@@ -10,7 +10,9 @@ public class Test1 {
     }
 
     void copyAll(Collection<Object> to, Collection<String> from) {
-        //Collection<String>并不是Collection<Object>的子类, 所有不能添加进去
+        /**
+         * Collection<String>并不是Collection<Object>的子类, 所有不能添加进去
+         */
         //to.addAll(from);//error
     }
 

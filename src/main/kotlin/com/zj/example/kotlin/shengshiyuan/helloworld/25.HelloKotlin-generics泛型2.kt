@@ -17,10 +17,8 @@ import com.zj.example.kotlin.advancefunction.test1
 // kotlin用法: in, 表示只可以修改该变量, 不可以读取变量, 也包含java的解释
 
 /**
- * 关于协变与逆变的概念及来源
- *
- * List<Object>
- * List<String>
+ * 我们如果只从中读取数据, 而不往里面写入内容, 那么这样的对象叫做生产者;如果只向里面写入数据,而不从中读取数据, 那么这样的对象叫做消费者。
+ * 生产者使用? extends E;  消费者使用? super E;
  */
 
 fun main(args: Array<String>) {
@@ -75,7 +73,7 @@ class HelloKotlin25 {
     }
 
     fun test(myClass: MyClass1<String>) {
-        //MyClass<String>如果写成MyClass<Object>就会报错
+        //MyClass<String>如果写成MyClass<Any>就会报错
         var obj: MyClass1<String> = myClass
         println(obj.get())
     }
@@ -84,6 +82,11 @@ class HelloKotlin25 {
         //MyClass2的T加了out关键字
         var obj: MyClass2<Any> = myClass
         println(obj.get())
+    }
+
+    fun test2(myClass: MyClass1<String>){
+        //也可以在这里添加out, 也不会报错
+        var any: MyClass1<out Any> = myClass
     }
 
     /**

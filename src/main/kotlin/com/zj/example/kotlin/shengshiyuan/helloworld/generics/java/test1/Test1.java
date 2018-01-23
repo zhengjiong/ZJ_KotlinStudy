@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 /**
+ *
+ * 1.有界通配符: <? extends T>, <? super T>
+ * 2.无界通配符: <?>
+ * 3.类型参数:   <T>
+ *
+ *
  * 上界通配符<? extends T>不能往里存，只能往外取
  *
  * 最后看一下什么是PECS（Producer Extends Consumer Super）原则，已经很好理解了：

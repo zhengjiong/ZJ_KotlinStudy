@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * 1.有界通配符: <? extends T>, <? super T>
+ * 2.无界通配符: <?>
+ * 3.类型参数:   <T>
+ *
  * CreateTime: 18/1/20  15:51
  * 上界通配符<? extends T>不能往里存，只能往外取
  *

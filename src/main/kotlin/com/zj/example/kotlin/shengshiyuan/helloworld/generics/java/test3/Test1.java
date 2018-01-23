@@ -1,6 +1,10 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld.generics.java.test3;
 
 /**
+ * 1.有界通配符: <? extends T>, <? super T>
+ * 2.无界通配符: <?>
+ * 3.类型参数:   <T>
+ *
  * 下界通配符<? super T>不影响往里存，但往外取只能放在Object对象里
  *
  * 最后看一下什么是PECS（Producer Extends Consumer Super）原则，已经很好理解了：
