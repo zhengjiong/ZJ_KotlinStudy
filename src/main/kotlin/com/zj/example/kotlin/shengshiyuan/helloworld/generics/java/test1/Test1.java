@@ -91,6 +91,7 @@ public class Test1 {
         ArrayList<?> list5 = new ArrayList<>();
         ArrayList<? extends Fruit> list6 = new ArrayList<Fruit>();
         ArrayList<Apple> list7 = new ArrayList<Apple>();
+        ArrayList<Object> list9 = new ArrayList<Object>();
 
         //list5.add(new Object())//error
 
@@ -110,6 +111,8 @@ public class Test1 {
         list1.add(new Food());
         list1.add(new Fruit());
         list1.add(new Apple());
+        //list1.add(new Object());    //error, 这样是错误的,但是可以list1 = list9;
+        list1 = list9;  //success
         // Food food1 = list1.get(0);//error,逆变不允许get操作
         Object food1_1 = list1.get(0);//success,逆变不允许get操作(除非使用Object来接收)
 
