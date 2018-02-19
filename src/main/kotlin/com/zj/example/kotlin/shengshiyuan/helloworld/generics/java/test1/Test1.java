@@ -84,14 +84,15 @@ public class Test1 {
     }
 
     private static void test3() {
-        ArrayList<? super Food> list1 = new ArrayList<Food>();
+        ArrayList<? super Food> list1 = new ArrayList<>();
         ArrayList<Food> list2 = new ArrayList<Food>();
         ArrayList<Fruit> list4 = new ArrayList<Fruit>();
-        ArrayList<? extends Food> list3 = new ArrayList<Food>();
+        ArrayList<? extends Food> list3 = new ArrayList<>();
         ArrayList<?> list5 = new ArrayList<>();
-        ArrayList<? extends Fruit> list6 = new ArrayList<Fruit>();
+        ArrayList<? extends Fruit> list6 = new ArrayList<>();
         ArrayList<Apple> list7 = new ArrayList<Apple>();
         ArrayList<Object> list9 = new ArrayList<Object>();
+        ArrayList<? super Fruit> list10 = new ArrayList<>();
 
         //list5.add(new Object())//error
 
@@ -101,7 +102,14 @@ public class Test1 {
         ArrayList<? extends Food> list8 = new ArrayList<Food>(Arrays.asList(new Food(), new Fruit(), new Apple()));
         //list8.add(new Food());//error,协变不允许set操作
 
-        list1 = list2;//success, ArrayList<? super Food>是ArrayList<Food>的父类
+        list1 = list2;    //success, ArrayList<? super Food>是ArrayList<Food>的父类
+        //list1 = list7;  //error, 逆变只能父类型赋值给子类型
+        //list1 = list10; //error, 逆变只能父类型赋值给子类型
+        list1 = list9;    //success, 逆变只能父类型赋值给子类型
+        list10 = list1;   //success, 逆变只能父类型赋值给子类型
+
+        list3 = list6;  //success, 协变只能父类型赋值给子类型
+        //list6 = list3;  //error
 
         /**
          * 重要:
