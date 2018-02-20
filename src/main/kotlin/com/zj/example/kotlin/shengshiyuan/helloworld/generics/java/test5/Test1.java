@@ -10,6 +10,7 @@ public class Test1 {
     public static void main(String[] args) {
 
         //数组默认就支持协变, 不需要用? extends Object
+        //直接把一个子类型赋值给一个父类型其实就是协变
         Object[] objs1 = new String[]{"A", "B", "C"};
         objs1[0] = "D";
 

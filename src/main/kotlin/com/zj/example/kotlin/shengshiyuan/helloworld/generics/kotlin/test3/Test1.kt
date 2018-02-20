@@ -1,6 +1,8 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test3
 
 /**
+ * Consumer(消费者): in, Producer(生产者): out
+ *
  * Created by zhengjiong
  * date: 2018/2/19 15:26
  */
@@ -43,7 +45,9 @@ fun main(args: Array<String>) {
 
     val d = ParameterizedProducer<String>("b")
     /**
-     * 相当于java中的:ParameterizedProducer<? extends Any> e = d
+     * val e: ParameterizedProducer<Any> = d相当于java中的:
+     * 相当于java中的:ParameterizedProducer<? extends Object> e = new ParameterizedProducer<String>("e")
+     *
      */
     val e: ParameterizedProducer<Any> = d
 
@@ -59,7 +63,7 @@ fun main(args: Array<String>) {
 
     //f = g   //error
     /**
-     * 设置了in关键字后, 相当于是java中的super(逆变),可以把父类型赋值给子类型,当时子类型不能赋值给父类型
+     * 设置了in关键字后, 相当于是java中的super(逆变),可以把父类型赋值给子类型,但是java中子类型不能赋值给父类型, kotlin可以
      * 相当于java中的:
      * ArrayList<? super Fruit> list1 = new ArrayList<>();
      * ArrayList<? super Apple> list2 = new ArrayList<>();
@@ -68,16 +72,22 @@ fun main(args: Array<String>) {
      */
     g = f   //success
 
+
     println("-----------------")
 
+    /**
+     * 相当于java中的:
+     * ? extends
+     */
     var h :ParameterizedProducer<Number> = ParameterizedProducer(1)
     var i: ParameterizedProducer<Int> = ParameterizedProducer(1)
 
+    //i = h   //error,协变不能把父类(Number)赋值给子类(Int)
     h = i   //success
-    i = h   //success
+
 
     var h2: ArrayList<Number> = ArrayList()
     var i2: ArrayList<Int> = ArrayList()
-    //h2 = i2   //error
-    //i2 = h2   //error
+    //h2 = i2   //error, 这里不是协变也不是逆变所以不行
+    //i2 = h2   //error, 这里不是协变也不是逆变所以不行
 }
