@@ -10,7 +10,7 @@ import java.util.List;
 public class Test1 {
 
     /**
-     * PECS: Producer(生产者) Extends,  Consumer(消费者) Super
+     * PECS: Producer(生产者:返回结果) Extends,  Consumer(消费者:写入值) Super
      */
     public static void main(String[] args) {
         List<Cat> list1 = new ArrayList<>();
