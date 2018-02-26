@@ -2,8 +2,11 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test7
 
 /**
  * Created by zhengjiong
- * date: 2018/2/25 22:28
+ * date: 2018/2/26 21:00
  */
-fun <T> copy1(from:Array<out Any>, ) {
 
-}
+/**
+ * star projection(星投影)
+ *
+ *
+ */
