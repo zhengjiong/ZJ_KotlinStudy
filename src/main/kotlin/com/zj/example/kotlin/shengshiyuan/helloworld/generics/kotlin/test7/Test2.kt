@@ -21,8 +21,12 @@ fun main(vararg args: String) {
     val item2 = getValue("hello")
     println(item2)
 
+    //报错, 暂时不知道为什么
+    //UpperBoundsClass1<List<String>>()  //error
 
-    UpperboundsClass(listOf<String>("a", "b", "c"))
+
+    UpperBoundsClass2<String>() //success
+    UpperBoundsClass2<Int>() //success
 }
 
 /**
@@ -30,9 +34,9 @@ fun main(vararg args: String) {
  * java中这样写不是协变.? extends List才是协变,
  * 但是kotlin前面加out就是协变
  */
-class UpperboundsClass<out T : List<String>>(var t: T) {
-    fun getValue(): T {
-        return this.t
+class UpperBoundsClass1<out T : Collection<T>>() {
+    fun getValue(): Collection<T>? {
+        return null
     }
 
     //这里会报错, 证明是协变
@@ -42,8 +46,9 @@ class UpperboundsClass<out T : List<String>>(var t: T) {
 }
 
 /**
+ * 了解where语法
  * where关键字, 代表同时满足两种条件
  */
-class UpperBoundsclass2<T> where T : Comparable<T>, T : Any {
+class UpperBoundsClass2<T> where T : Comparable<T>, T : Any {
 
 }
