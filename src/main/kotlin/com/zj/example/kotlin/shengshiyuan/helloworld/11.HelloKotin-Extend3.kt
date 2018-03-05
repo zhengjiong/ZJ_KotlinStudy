@@ -82,4 +82,21 @@ class HelloKotlin_Extend3 {
             set(value) {
             }
     }
+
+    abstract class Parent4 {
+        abstract val name: String
+    }
+
+
+    class Child4(override val name: String) : Parent4() {
+
+    }
+
+    class Child5 : Parent4() {
+        override val name: String
+            get() {
+                return "child5"
+            }
+
+    }
 }
