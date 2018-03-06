@@ -38,7 +38,7 @@ class MyClass {
     }
 
     /**
-     * 这里private方法如果去掉, myObject2将会作为MyInterface, 里面的myFun将不能访问.
+     * 这里private方法如果去掉, myObject2将会作为MyInterface, 里面的myFun将不能访问,onDo可以访问.
      */
     private var myObject2 = object : MyInterface {
         override fun onDo() {
