@@ -8,6 +8,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 
 
 enum class Season {
+    //枚举中每一个对象, 直接就定义好了
     SPRING, SUMMER, AUTUMN, WINTER
 }
 
@@ -35,7 +36,7 @@ enum class Season3 {
 }
 
 fun main(args: Array<String>) {
-    //返回所有枚举的数组
+    //返回该枚举的所有对象的一个数组
     val seasons = Season.values()
     /**
      * 输出:
