@@ -26,7 +26,7 @@ fun main(args: Array<String>) {
     }
 
     /**
-     * lambda表达式的写法
+     * 对象表达式用lambda表达式实现
      */
     val listener2 = ActionListener {
         println("actionPerformed")
