@@ -19,10 +19,10 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
     1. OBJECT基本定义
         object 可以轻松实现 Kotlin 单例模式， 它可以定义在全局之中，也可以定义在类的内部。但是要注意几点：
 
-        (1).object 定义后即刻实例化
+        (1).object对象表达式 定义后即刻实例化
         (2).因此 object 不能有定义构造函数
         (3).定义在类内部的 object 并不能访问类的成员
-
+        (4).对象声明是延迟初始化的,在首次访问的时候实例化
 
  */
 
@@ -164,3 +164,50 @@ class OutClass6 {
         生于类，甚至类还可以直接作为实现了相应得接口的参数形式传入，拗口，看代码：
 
  */
+class OutClass7 {
+    interface MyInterface {
+        fun operateVariable()
+    }
+
+    fun operateClass(interfaceObject: MyInterface) {
+        interfaceObject.operateVariable()
+    }
+
+    class InnerClass {
+        companion object : MyInterface {
+            override fun operateVariable() {
+                println("operateVariable")
+            }
+
+        }
+    }
+
+    fun test1() {
+        //下面两种写法都可以
+        operateClass(InnerClass.Companion)
+        operateClass(InnerClass)
+    }
+}
+
+/*
+    6. 扩展类的静态成员
+        Kotlin 的扩展功能非常强大，是程序猿爱不释口且口口相传的实用特性之一。那么我们怎么扩展类的静
+        态成员呢？这个时候当然是 companion object 派上用场的时刻了！
+
+ */
+
+class OutClass8 {
+    companion object {
+        const val INNER_PARAMETER = "param"
+    }
+}
+
+fun main(args: Array<String>) {
+    //给OutClass8中的Companion扩展一个方法
+    fun OutClass8.Companion.operateVariable(){
+        println("OutClass8 operateVariable")
+    }
+
+    //调用扩展方法
+    OutClass8.Companion.operateVariable()
+}
