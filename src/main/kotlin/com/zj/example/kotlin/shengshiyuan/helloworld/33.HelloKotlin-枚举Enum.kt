@@ -8,7 +8,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 
 
 enum class Season {
-    //枚举中每一个对象, 直接就定义好了
+    //枚举中每一个对象, 在定义枚举类的时候就直接就定义好了
     SPRING, SUMMER, AUTUMN, WINTER
 }
 
@@ -22,7 +22,6 @@ enum class Season3 {
     },
     SUMMER {
         override fun getSeasonName() = "夏天"
-
     },
     AUTUMN {
         override fun getSeasonName() = "秋天"

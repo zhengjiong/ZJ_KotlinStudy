@@ -7,6 +7,8 @@ import kotlin.properties.Delegates
  * CreateTime: 18/3/19  12:06
  * @author 郑炯
  */
+//非空属性委托
+//notNull适用于那些无法在初始化阶段就确定属性值的场合
 
 
 class HelloKotlin39 {
