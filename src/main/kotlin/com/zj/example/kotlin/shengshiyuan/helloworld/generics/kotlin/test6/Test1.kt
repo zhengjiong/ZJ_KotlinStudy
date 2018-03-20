@@ -23,7 +23,7 @@ fun copy1(from: Array<Any>, to: Array<Any>) {
 //<out Any>, 这种使用方法叫做使用处协变, 又叫类型投影,(use-site variance(type projection))
 //使用了out后, 只能调用from的返回(get)泛型的方法, 不能调用from当中的写入(set)泛型的方法
 fun copy2(from: Array<out Any>, to: Array<Any>) {
-    //如果这里不为true, 后面讲不会继续执行,而且会报错
+    //如果这里不为true, 后面将不会继续执行,而且会报错
     assert(from.size == to.size)
 
     for (i in from.indices) {
