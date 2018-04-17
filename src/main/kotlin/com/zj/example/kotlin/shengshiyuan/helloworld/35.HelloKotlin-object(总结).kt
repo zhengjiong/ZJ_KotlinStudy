@@ -39,6 +39,13 @@ class OutClass2 {
         }
     }
 
+    //对象表达式: 可以访问类的成员变量
+    val a = object: Any() {
+        fun print() {
+            println(outParam)       //success,(3).定义在类内部的 对象表达式 可以访问类的成员
+        }
+    }
+
     companion object {
         @JvmStatic
         fun innerFun() {
@@ -74,12 +81,12 @@ class OutClass3 {
 
     }
 
-    //对象表达式, 将对象赋值给anotherAnonymous
+    //对象表达式, 将实例化的匿名类赋值给anotherAnonymous
     val anotherAnonymous = object : MyInterface1 {
 
     }
 
-    //对象表达式, 将对象赋值给againAnonymous
+    //对象表达式, 将实例化的匿名类赋值给againAnonymous
     val againAnonymous: MyInterface1 = object : MyInterface1, MyInterface2 {
 
     }
