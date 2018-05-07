@@ -19,7 +19,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
     1. OBJECT基本定义
         object 可以轻松实现 Kotlin 单例模式， 它可以定义在全局之中，也可以定义在类的内部。但是要注意几点：
 
-        (1).object对象表达式 定义后即刻实例化
+        (1).object用做对象表达式, 定义后即刻实例化,
         (2).因此 object 不能有定义构造函数
         (3).定义在类内部的 object 并不能访问类的成员
         (4).对象声明是延迟初始化的,在首次访问的时候实例化
