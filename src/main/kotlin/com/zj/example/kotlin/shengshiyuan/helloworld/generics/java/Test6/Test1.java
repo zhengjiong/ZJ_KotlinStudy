@@ -21,3 +21,11 @@ public class Test1<T extends Number> {
         return t;
     }
 }
+
+
+class A<T extends Number> extends Test1<T>{
+
+    public static void main(String[] args) {
+        new A<Object>();
+    }
+}
