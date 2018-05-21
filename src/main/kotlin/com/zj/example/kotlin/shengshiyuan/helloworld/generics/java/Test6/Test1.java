@@ -26,6 +26,6 @@ public class Test1<T extends Number> {
 class A<T extends Number> extends Test1<T>{
 
     public static void main(String[] args) {
-        new A<Object>();
+        new A<Integer>();
     }
 }
