@@ -7,11 +7,11 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  */
 
 fun main(vararg args: String) {
-    val example = HelloKotlin49()
+    val example = HelloKotlin50()
     example.test1()
 }
 
-class HelloKotlin49 {
+class HelloKotlin50 {
 
     class People(val name: String) {
 

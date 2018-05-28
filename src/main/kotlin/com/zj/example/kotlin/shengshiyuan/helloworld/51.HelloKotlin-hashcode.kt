@@ -25,10 +25,10 @@ import java.util.HashMap
  */
 
 fun main(vararg args: String) {
-    val p1 = HelloKotlin50.People1("p1")
-    val p2 = HelloKotlin50.People1("p1")
+    val p1 = HelloKotlin51.People1("p1")
+    val p2 = HelloKotlin51.People1("p1")
 
-    val hashMap1 = HashMap<HelloKotlin50.People1, String>()
+    val hashMap1 = HashMap<HelloKotlin51.People1, String>()
 
     hashMap1.put(p1, "p1")
     hashMap1.put(p2, "p2")
@@ -40,10 +40,10 @@ fun main(vararg args: String) {
 
     println("---------------------------------------")
 
-    val p3 = HelloKotlin50.People2("p1")
-    val p4 = HelloKotlin50.People2("p1")
+    val p3 = HelloKotlin51.People2("p1")
+    val p4 = HelloKotlin51.People2("p1")
 
-    val hashMap2 = HashMap<HelloKotlin50.People2, String>()
+    val hashMap2 = HashMap<HelloKotlin51.People2, String>()
 
     hashMap2.put(p3, "p3")
 
@@ -81,7 +81,7 @@ fun main(vararg args: String) {
 
 }
 
-class HelloKotlin50 {
+class HelloKotlin51 {
     class People1(val name: String) {
 
         override fun equals(other: Any?): Boolean {

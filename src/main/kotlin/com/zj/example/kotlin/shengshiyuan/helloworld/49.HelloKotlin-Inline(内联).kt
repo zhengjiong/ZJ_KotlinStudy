@@ -8,7 +8,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 
 /*
     内联函数 (inline function)
-    javap -c _48_HelloKotlin_Inline_内联_Kt
+    javap -c _49_HelloKotlin_Inline_内联_Kt
  */
 
 fun main(vararg args: String) {
