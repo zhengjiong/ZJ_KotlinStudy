@@ -58,6 +58,24 @@ fun main(vararg args: String) {
     //输出1
     println(hashMap2.size)
 
+
+    println("----------------------------------------")
+
+    val A: Char = 1.toChar()
+    val B: Char = 2.toChar()
+    val C: Char = 33.toChar()
+
+    val aString = A.toString() + B.toString()
+    val bString = C.toString()
+
+    println("aString length: " + aString.length)//2
+    println("bString length: " + bString.length)//1
+    println("aString equals bString: " + (aString == bString))//false
+
+    //aString和bString的hashCode值一样,两个完全不一样的String对象产生哈希碰撞。
+    println("aString hashCode: " + aString.hashCode())//33
+    println("bString hashCode: " + bString.hashCode())//33
+
 }
 
 class HelloKotlin50 {

@@ -1,4 +1,4 @@
-package com.zj.example.kotlin.statictest;
+package com.zj.example.java.statictest;
 
 /**
  * CreateTime: 18/5/21  10:14
