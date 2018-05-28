@@ -17,6 +17,9 @@ import java.util.HashMap
     换句话说，equals()方法不相等的两个对象，hashcode()有可能相等（我的理解是由于哈希码在生成的时候产生冲突造成的）。
     反过来，hashcode()不等，一定能推出equals()也不等；hashcode()相等，equals()可能相等，也可能不等。
 
+    但需要注意的是，hashCode相同的两个实例，equals方法不一定会返回true。因为hashCode是一种空间映射函数，
+    空间大的数据映射至小空间则势必会产生哈希碰撞。
+
  * CreateTime: 18/5/28  10:36
  * @author 郑炯
  */
