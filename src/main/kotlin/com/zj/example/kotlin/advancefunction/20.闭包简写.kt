@@ -17,6 +17,8 @@ fun main(vararg args: String) {
 
 
     println(BiBaoSimple().add(1)(2))//3
+
+    BiBaoSimple().add5(4)(1)
 }
 
 class BiBaoSimple {

@@ -68,7 +68,7 @@ fun test1(): Iterable<Long> {
 
 /**
  * 闭包函数完整写法
- * 简写看14.闭包简写.kt
+ * 简写看20.闭包简写.kt
  */
 fun add(x: Int): (Int) -> Int {
     return fun(y: Int): Int {
