@@ -4,6 +4,9 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  * 默认参数(default arguments)
  * lambda表达式
  *
+ * 在默认情况下,lambda表达式中最后一个表达式的值,会隐式作为该lambda表达式的返回值,
+ * 但是我们可以通过全限定的return语法来显示从lambda表达式来返回值.
+ *
  * CreateTime: 18/5/14  08:59
  * @author 郑炯
  */
