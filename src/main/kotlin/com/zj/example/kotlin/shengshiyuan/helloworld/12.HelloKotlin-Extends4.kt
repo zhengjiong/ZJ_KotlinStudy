@@ -46,8 +46,7 @@ class HelloKotlin_Extends4 {
     }
 
     /**
-     * A2和B2中的method方法名想同, C就分不清继承的是哪一个方法,
-     * 所以必须用override重写该方法来明确的告诉编译器到底使用哪一个方法
+     * A2和B2中的method方法名想同, 所以必须用super<A2>来明确的告诉编译器到底使用哪一个方法
      */
     class C : A2, B2() {
         override fun method() {

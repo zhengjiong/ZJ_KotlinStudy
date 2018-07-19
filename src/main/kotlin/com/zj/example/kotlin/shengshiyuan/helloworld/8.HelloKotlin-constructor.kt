@@ -17,11 +17,29 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  * 会使用这些参数的默认值,这样做的目的在于可以跟spring等框架更好的继承!
  */
 fun main(args: Array<String>) {
+    /**
+     * 输出:
+     * init zhengjiong
+     * child constructor zhengjiong , 30
+     */
     //Person1("zhengjiong", 30)
+
+    /**
+     * 输出:
+     * init
+     * zhengjiong , 30
+     */
     //Person2("zhengjiong", 30)
+
     //Person3("zhengjiong", 30)
     //Person4("zhengjiong", 30)
     //Person5("zhengjiong", 30)
+
+    /**
+     * 输出:
+     * init
+     * zhengjiong , 0
+     */
     Person6("zhengjiong")
 }
 
@@ -36,7 +54,7 @@ private class Person1 constructor(username: String) {
     }
 
     /**
-     * 会调用主构造方法,然后init,然后再调用次构造方法
+     * 会先调用this(username)主构造方法,然后init,最后再调用次构造方法
      */
     constructor(username: String, age: Int) : this(username) {
         println("child constructor $username , $age")
