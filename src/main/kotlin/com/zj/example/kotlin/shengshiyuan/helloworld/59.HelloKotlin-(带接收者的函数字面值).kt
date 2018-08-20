@@ -13,20 +13,22 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  */
 
 
-
-
-//lambda表达式写法
-val subtract1: Int.(other: Int) -> Int = {
-    this - it
-}
-
-//完整写法
-val subtract2: Int.(other: Int) -> Int = fun Int.(x: Int): Int {
-    return this - x
-}
-
+/**
+ * subtract1和subtract2定义在main方法内部, 就只能在main方法中使用, 其他类不能使用.
+ * 如果定义在main方法外部就相当于是扩展属性.
+ */
 fun main(vararg args: String) {
 
+
+    //lambda表达式写法
+    val subtract1: Int.(other: Int) -> Int = {
+        this - it
+    }
+
+    //完整写法
+    val subtract2: Int.(other: Int) -> Int = fun Int.(x: Int): Int {
+        return this - x
+    }
     println(2.subtract1(1))
 
     println(2.subtract2(1))
