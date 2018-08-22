@@ -32,4 +32,9 @@ fun main(vararg args: String) {
     println(2.subtract1(1))
 
     println(2.subtract2(1))
+
+    val subtract3 =fun (other: Int) : Int = 0
+    val sum = fun Int.(other: Int): Int = this + other
+
+    
 }
