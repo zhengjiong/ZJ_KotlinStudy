@@ -1,0 +1,40 @@
+package com.zj.example.kotlin.shengshiyuan.helloworld.lambda
+
+/**
+ * add1和add2定义在main方法内部, 就只能在main方法中使用, 其他类不能使用.
+ * 如果定义在main方法外部就相当于是扩展属性.
+ *
+ * Created by zhengjiong
+ * date: 2018/8/29 21:29
+ */
+
+fun main(args: Array<String>) {
+    test1()
+}
+
+private fun test1() {
+    /**
+     *
+     * 带接收者的函数字面值, 匿名函数写法
+     */
+    val add1 = fun Int.(x: Int): Int {
+        return this + x
+    }
+
+    /**
+     *  带接收者的函数字面值, lambda表达式写法,
+     *  必须定义add2的类型, 不能像3.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
+     */
+    val add2: Int.(x: Int) -> Int = {
+        this + it
+    }
+
+    //这样写会报错, 不能像3.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
+    /*val add3 = Int.{ x: Int ->
+        this + x
+    }*/
+
+    println(1.add1(1))
+
+    println(1.add2(1))
+}
