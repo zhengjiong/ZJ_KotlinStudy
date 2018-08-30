@@ -1,6 +1,13 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld.lambda
 
 /**
+ * 带接收者的函数字面值
+ *
+ * Kotlin提供了这样一种功能: 可以通过指定的接收者对象来调用一个函数字面值,
+ * 在函数字面值内部,你可以调用接收者对象的方法而无需使用任何额外的修饰符,
+ * 这一点非常类似于扩展函数
+ *
+ *
  * add1和add2定义在main方法内部, 就只能在main方法中使用, 其他类不能使用.
  * 如果定义在main方法外部就相当于是扩展属性.
  *

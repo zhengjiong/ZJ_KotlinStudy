@@ -12,7 +12,9 @@ fun main(vararg: String) {
         html.init()             // 将该接收者对象传给该 lambda
         return html
     }
-
+    val html2 = Html()
+    //报错, 这里找不到init方法, 只能在上面的函数体中使用init方法
+    //html2.init()
     val variable = html {
         body()   // 调用该接收者对象的一个方法
     }
