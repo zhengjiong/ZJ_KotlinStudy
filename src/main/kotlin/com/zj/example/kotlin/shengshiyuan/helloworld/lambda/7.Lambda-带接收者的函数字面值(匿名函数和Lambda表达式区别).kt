@@ -16,32 +16,49 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.lambda
  */
 
 fun main(args: Array<String>) {
-    test1()
+    Lambda_7().apply {
+        test1()
+        test2()
+    }
+
 }
 
-private fun test1() {
+
+class Lambda_7 {
+
     /**
-     *
      * 带接收者的函数字面值, 匿名函数写法
      */
-    val add1 = fun Int.(x: Int): Int {
-        return this + x
+    fun test1() {
+        /**
+         *
+         * 带接收者的函数字面值, 匿名函数写法
+         */
+        val add1 = fun Int.(x: Int): Int {
+            return this + x
+        }
+
+        //这样写会报错, 不能像3.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
+        /*val add3 = Int.{ x: Int ->
+            this + x
+        }*/
+
+        println(1.add1(1))
     }
+
 
     /**
-     *  带接收者的函数字面值, lambda表达式写法,
-     *  必须定义add2的类型, 不能像3.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
+     * 带接收者的函数字面值, lambda表达式写法,
      */
-    val add2: Int.(x: Int) -> Int = {
-        this + it
+    fun test2() {
+        /**
+         *  带接收者的函数字面值, lambda表达式写法,
+         *  必须定义add2的类型, 不能像2.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
+         */
+        val add2: Int.(x: Int) -> Int = {
+            this + it
+        }
+
+        println(1.add2(1))
     }
-
-    //这样写会报错, 不能像3.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
-    /*val add3 = Int.{ x: Int ->
-        this + x
-    }*/
-
-    println(1.add1(1))
-
-    println(1.add2(1))
 }

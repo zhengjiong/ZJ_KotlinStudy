@@ -6,7 +6,10 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.lambda
  */
 
 
-fun main(vararg: String) {
+fun main(vararg args: String) {
+    /**
+     * 和7.Lambda不一样的是, 这里是函数的参数是一个Html.()->Unit
+     */
     val html = fun(init: Html.() -> Unit): Html {
         val html = Html()       // 创建接收者对象
         html.init()             // 将该接收者对象传给该 lambda
