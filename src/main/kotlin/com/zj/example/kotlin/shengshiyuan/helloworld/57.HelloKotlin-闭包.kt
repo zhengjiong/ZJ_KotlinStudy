@@ -22,6 +22,20 @@ fun main(vararg args: String) {
 
 class HelloKotlin57 {
     /**
+     * 函数中包含函数
+     * 闭包第1种表现形式:
+     * 1.引用外部变量，并改变外部变量的值
+     */
+    fun test0() {
+        var a = 1
+        fun innerFun() {
+            a++
+        }
+        innerFun()
+        println(a)
+    }
+
+    /**
      * 闭包第1种表现形式:
      * 1.引用外部变量，并改变外部变量的值
      */
@@ -88,6 +102,7 @@ class HelloKotlin57 {
             }
             return g
         }
+
         val t = test(3)
         /**
          * 输出:
