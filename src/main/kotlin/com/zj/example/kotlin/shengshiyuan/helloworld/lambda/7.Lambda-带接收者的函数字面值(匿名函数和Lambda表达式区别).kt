@@ -8,7 +8,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.lambda
  * 这一点非常类似于扩展函数
  *
  *
- * add1和add2定义在main方法内部, 就只能在main方法中使用, 其他类不能使用.
+ * add1和add2定义在test1,test2方法内部, 就只能在test1,test2方法中使用, 其他类不能使用.
  * 如果定义在main方法外部就相当于是扩展属性.
  *
  * Created by zhengjiong
@@ -27,12 +27,14 @@ fun main(args: Array<String>) {
 class Lambda_7 {
 
     /**
-     * 带接收者的函数字面值, 匿名函数写法
+     * 1.带接收者的函数字面值, 匿名函数写法:
+     * 匿名函数语法可以让我们指定函数字面值的接收者类型,这样,我们就可以先去声明一个带有接收者的函数类型变量, 然后再去使用它!
+     * Int就是接收者, 后面的匿名函数就叫函数字面值
      */
     fun test1() {
         /**
          *
-         * 带接收者的函数字面值, 匿名函数写法
+         * 带接收者的函数字面值, 匿名函数写法,
          */
         val add1 = fun Int.(x: Int): Int {
             return this + x
@@ -53,6 +55,7 @@ class Lambda_7 {
     fun test2() {
         /**
          *  带接收者的函数字面值, lambda表达式写法,
+         *  前面的Int就是接收者, 后面的是函数的字面值
          *  必须定义add2的类型, 不能像2.Lambda-匿名函数和Lambda表达式区别.kt中add3那样写!
          */
         val add2: Int.(x: Int) -> Int = {

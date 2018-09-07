@@ -12,8 +12,8 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.lambda
  */
 fun main(vararg args: String) {
 
-    test(10, { a: Int, b: Int ->
-        1
+    test(10, { a, b ->
+        a + b
     })
 
     val arr = arrayOf(1, 2, 3)
