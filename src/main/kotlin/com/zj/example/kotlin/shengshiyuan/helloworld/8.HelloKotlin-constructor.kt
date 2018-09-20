@@ -19,17 +19,18 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 fun main(args: Array<String>) {
     /**
      * 输出:
-     * init zhengjiong
+     * init zhengjiong,0
+     * child constructor zhengjiong , 1
      * child constructor zhengjiong , 30
      */
-    //Person1("zhengjiong", 30)
+    Person1("zhengjiong", 30)
 
     /**
      * 输出:
      * init
      * zhengjiong , 30
      */
-    //Person2("zhengjiong", 30)
+    Person2("zhengjiong", 30)
 
     //Person3("zhengjiong", 30)
     //Person4("zhengjiong", 30)
@@ -45,20 +46,21 @@ fun main(args: Array<String>) {
 
 private class Person1 constructor(username: String) {
     private var username: String
-    private var age: Int
+    private var age: Int = 0
 
     init {
-        println("init $username")
+        println("init $username,${this.age}")
         this.username = username
-        this.age = 0
+        this.age = 1
     }
 
     /**
      * 会先调用this(username)主构造方法,然后init,最后再调用次构造方法
      */
     constructor(username: String, age: Int) : this(username) {
-        println("child constructor $username , $age")
+        println("child constructor $username , ${this.age}")
         this.age = age
+        println("child constructor $username , ${this.age}")
     }
 }
 
