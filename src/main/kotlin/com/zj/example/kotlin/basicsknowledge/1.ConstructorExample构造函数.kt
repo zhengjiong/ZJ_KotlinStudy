@@ -20,6 +20,8 @@ private class Person constructor(val name: String) {
     }
 }
 
+private data class Person2(val name:String?=null)
+
 /**
  * 2.构造函数简写
  */
