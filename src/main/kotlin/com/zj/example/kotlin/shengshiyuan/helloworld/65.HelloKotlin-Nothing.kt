@@ -9,21 +9,21 @@ import java.lang.System.currentTimeMillis
  */
 
 /**
- * Nothing,代表什么都不返回
- * Nothing,代表什么都不返回或者返回null
+ * Nothing,代表什么都不返回, 用于标记永远不会触达的一个代码位置,在自己的代码中,可以使用Nothing来标记永远不会返回的函数!
+ * Nothing?,代表什么都不返回或者返回null
  */
 
 
 fun main(args: Array<String>) {
-    HelloKotlin64().apply {
+    HelloKotlin65().apply {
         test1()
         test2()
     }
 }
 
-class HelloKotlin64 {
+class HelloKotlin65 {
     fun test1() {
-
+        //throw表达式的类型是一种特殊的类型: Nothing
         val x = throw ArrayIndexOutOfBoundsException()
 
         //true, x是Nothing类型的

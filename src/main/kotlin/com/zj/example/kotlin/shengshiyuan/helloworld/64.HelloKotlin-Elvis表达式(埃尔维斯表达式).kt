@@ -28,6 +28,6 @@ fun main(vararg args: String) {
     println(a)
 }
 
-class HelloKotlin63 {
+class HelloKotlin64 {
 
 }
