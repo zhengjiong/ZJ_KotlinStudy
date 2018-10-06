@@ -1,4 +1,7 @@
-package com.zj.example.kotlin.shengshiyuan.helloworld.java
+package com.zj.example.kotlin.shengshiyuan.helloworld
+
+import com.zj.example.kotlin.shengshiyuan.helloworld.java.KPerson
+import com.zj.example.kotlin.shengshiyuan.helloworld.java.Person
 
 /**
  * Created by zhengjiong
