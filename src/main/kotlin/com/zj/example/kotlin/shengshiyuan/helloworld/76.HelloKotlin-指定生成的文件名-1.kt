@@ -9,6 +9,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  * date: 2018/10/9 21:43
  */
 
+//包级函数和变量都是static的
 fun test11() {
 
 }
