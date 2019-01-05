@@ -9,8 +9,10 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.`100`
 fun main(args: Array<String>) {
     val demo = `HelloKotlin-跳出循环-returnbreakcontinue`()
     //demo.test1()
-    demo.test2()
+    //demo.test2()
     //demo.test3()
+    //demo.test4()
+    demo.test5()
 }
 
 class `HelloKotlin-跳出循环-returnbreakcontinue` {
@@ -80,5 +82,33 @@ class `HelloKotlin-跳出循环-returnbreakcontinue` {
             }
             println("---")
         }
+    }
+
+    /**
+     * 一个不带标签的 return 语句 总是在用 fun 关键字声明的函数中返回。
+     *
+     * 输出:
+     * 当外层值为 0 内层值为0，使用continue 继续下一次循环,
+     * return作用在for循环中的时候不管加不加标签都会直接返回整个函数,
+     */
+    fun test4() {
+        for (j in 0..2) {
+            loop1@
+            for (i in j..2) {
+                loop2@
+                if (i == 1 && j == 1) {
+                    println("当外层值为 $j 内层值为$i，return 直接返回")
+                    return@loop2
+                } else {
+                    println("当外层值为 $j 内层值为$i，使用continue 继续下一次循环")
+                    continue@loop1
+                }
+            }
+            println("---")
+        }
+    }
+
+    fun test5() {
+
     }
 }
