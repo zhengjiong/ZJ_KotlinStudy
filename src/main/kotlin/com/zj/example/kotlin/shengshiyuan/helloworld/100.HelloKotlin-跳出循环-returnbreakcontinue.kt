@@ -1,4 +1,4 @@
-package com.zj.example.kotlin.shengshiyuan.helloworld.`100`
+package com.zj.example.kotlin.shengshiyuan.helloworld
 
 /**
  *
@@ -10,9 +10,11 @@ fun main(args: Array<String>) {
     val demo = `HelloKotlin-跳出循环-returnbreakcontinue`()
     //demo.test1()
     //demo.test2()
+    //demo.test2Error()
+    //demo.test2Error2()
     //demo.test3()
-    //demo.test4()
-    demo.test5()
+    demo.test4()
+    //demo.test5()
 }
 
 class `HelloKotlin-跳出循环-returnbreakcontinue` {
@@ -60,6 +62,41 @@ class `HelloKotlin-跳出循环-returnbreakcontinue` {
     /**
      * 输出:
      * 当外层值为 0 内层值为0，使用continue 继续下一次循环
+     * 当外层值为 1 内层值为0，使用continue 继续下一次循环
+     * 当外层值为 2 内层值为0，使用continue 继续下一次循环
+     * 当外层值为 5 内层值为0，使用continue 继续下一次循环
+     */
+    fun test2Error() {
+        loop@
+        for (j in 0..2) {
+            for (i in 0..2) {
+                println("当外层值为 $j 内层值为$i，使用continue 继续下一次循环")
+
+                //这样相当于是break掉内部的for循环
+                continue@loop
+            }
+        }
+    }
+
+    /**
+     * 输出:
+     * 当外层值为 0 内层值为0，使用continue 继续下一次循环
+     */
+    fun test2Error2() {
+        loop@
+        for (j in 0..2) {
+            for (i in 0..2) {
+                println("当外层值为 $j 内层值为$i，使用continue 继续下一次循环")
+
+                //这样相当于是直接break掉外部的for循环
+                break@loop
+            }
+        }
+    }
+
+    /**
+     * 输出:
+     * 当外层值为 0 内层值为0，使用continue 继续下一次循环
      * 当外层值为 0 内层值为1，使用continue 继续下一次循环
      * 当外层值为 0 内层值为2，使用continue 继续下一次循环
      * ---
@@ -88,27 +125,24 @@ class `HelloKotlin-跳出循环-returnbreakcontinue` {
      * 一个不带标签的 return 语句 总是在用 fun 关键字声明的函数中返回。
      *
      * 输出:
-     * 当外层值为 0 内层值为0，使用continue 继续下一次循环,
+     * ---
+     * 当外层值为 1 内层值为1，return 直接返回
      * return作用在for循环中的时候不管加不加标签都会直接返回整个函数,
      */
     fun test4() {
+        loop1@
         for (j in 0..2) {
-            loop1@
-            for (i in j..2) {
-                loop2@
+
+            for (i in 0..2) {
                 if (i == 1 && j == 1) {
                     println("当外层值为 $j 内层值为$i，return 直接返回")
-                    return@loop2
-                } else {
-                    println("当外层值为 $j 内层值为$i，使用continue 继续下一次循环")
-                    continue@loop1
+
+                    //这里的return相当于是直接break掉外层的for循环
+                    return@loop1
                 }
             }
             println("---")
         }
     }
 
-    fun test5() {
-
-    }
 }
