@@ -11,7 +11,7 @@ fun main(args: Array<String>) {
     //demo.test1()
     //demo.test2()
     //demo.test3()
-    demo.test4()
+    //demo.test4()
 }
 
 class `HelloKotlin-跳出循环-foreach` {
