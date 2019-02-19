@@ -42,7 +42,10 @@ fun main(vararg args: String) {
      * 3.真正的不可变集合
      */
     val set1: HashSet<String> = hashSetOf("a", "b", "c")
+    val realReadOnlyView: List<String> = listOf("a", "b", "c")
+
     println(set1.size)
+    println(realReadOnlyView.size)
 
     println("-----------------")
 
