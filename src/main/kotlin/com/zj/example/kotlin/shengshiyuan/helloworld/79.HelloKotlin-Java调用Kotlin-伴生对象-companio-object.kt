@@ -7,6 +7,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 
 class HelloKotlin79 {
     companion object {
+
         var name = "zhangsan"
 
         /**
@@ -36,5 +37,6 @@ class HelloKotlin79 {
          * 该变量是存在于HelloKotlin79, 而不是存在于HelloKotlin79.Companion这个伴生对象中
          */
         const val age2 = 20
+        val age3 = 30
     }
 }
