@@ -25,13 +25,13 @@ fun main(args: Array<String>) {
 
     val s1: String? = item.name  //允许
     /**
-     * 如果我们使用了不可空类型,编译器会在赋值时生成一个断言,这会房子kotlin的不可空变量持有null值;同样,这一点也适用于kotlin
+     * 如果我们使用了不可空类型,编译器会在赋值时生成一个断言,这会防止kotlin的不可空变量持有null值;同样,这一点也适用于kotlin
      * 方法参数传递, 我们在将一个平台类型值传递给方法的一个不可空参数时,也会产生一个断言.
      *
-     * 总体来说,kotlin会竭尽所能房子null的赋值蔓延到程序的其他地方, 而是在发生问题之处就立刻通过断言来解决.
+     * 总体来说,kotlin会竭尽所能防止null的赋值蔓延到程序的其他地方, 而是在发生问题之处就立刻通过断言来解决.
      */
     val s2: String = item.name   //允许,不过在运行期name如果为null就会报错
-
+    println(s2)
     println("----------------")
     //下面是使用Kotlin的KPerson类
     val p2 = KPerson("name2")
