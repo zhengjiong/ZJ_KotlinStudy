@@ -8,6 +8,10 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 class HelloKotlin79 {
     companion object {
 
+        /**
+         * 会在HelloKotlin79类中生成一个private静态变量:
+         * private static String name = "zhangsan";
+         */
         var name = "zhangsan"
 
         /**
@@ -37,6 +41,35 @@ class HelloKotlin79 {
          * 该变量是存在于HelloKotlin79, 而不是存在于HelloKotlin79.Companion这个伴生对象中
          */
         const val age2 = 20
+
+        /**
+         * 会在HelloKotlin79类中生成一个private final的静态变量:
+         * private static final String name = "zhangsan";
+         */
         val age3 = 30
+
+        /**
+         * 会在Componion中生成一个方法:
+         * public final void test1()
+         */
+        fun test1() {
+
+        }
+
+        /**
+         * 会在Componion中生成一个方法:
+         * @JvmStatic
+         * public final void test2()
+         *
+         * 并且还会在HelloKotlin79中生成一个方法:
+         * @JvmStatic
+         * public static final void test2() {
+         *     Companion.test2();
+         * }
+         */
+        @JvmStatic
+        fun test2() {
+
+        }
     }
 }
