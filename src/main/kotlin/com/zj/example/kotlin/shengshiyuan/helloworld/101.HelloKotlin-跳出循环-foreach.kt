@@ -12,6 +12,7 @@ fun main(args: Array<String>) {
     //demo.test2()
     //demo.test3()
     //demo.test4()
+    //demo.test5()
 }
 
 class `HelloKotlin-跳出循环-foreach` {
@@ -83,11 +84,29 @@ class `HelloKotlin-跳出循环-foreach` {
 
         list.forEach(fun(x) {
             if (x == 2) {
-                //这里的return相当于是break, 直接跳出循环
+                //这里的return相当于是continue
                 return
             }
             println(x)
         })
         println("end")
     }
+
+    /**
+     * 这样写是不行的 编译会报错:
+     * Back-end (JVM) Internal error
+     */
+    /*fun test5() {
+        val list = listOf(1, 2, 3, 4)
+        z@
+        list.forEach {
+            if (it == 2) {
+                //这里的return相当于是break, 直接跳出循环
+                return@z
+            }
+            println(it)
+        }
+
+        println("end")
+    }*/
 }
