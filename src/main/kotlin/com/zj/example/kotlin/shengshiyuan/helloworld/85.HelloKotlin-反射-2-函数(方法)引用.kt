@@ -6,7 +6,7 @@ import kotlin.reflect.KFunction
  * 函数 (方法) 引用
  * 支持重载
  *
- * ::multiplyBy3表示的函数类型: (Int) -> Int 的值
+ * ::multiplyBy3表示函数类型(Int) -> Int 具体的值
  *
  * 下面那个::multiplyBy3表示的函数类型: (String) -> Int 的值
  *
