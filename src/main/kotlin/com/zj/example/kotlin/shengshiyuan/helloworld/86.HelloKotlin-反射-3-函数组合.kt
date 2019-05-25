@@ -35,7 +35,7 @@ fun length(s: String) = s.length
 class HelloKotlin86 {
 
     /**
-     * 输出list1中,字符串数量为偶数的字符
+     * 输出list1中,字符串数长度为偶数的字符
      * 输出:
      * [ab, abcd]
      */
@@ -52,7 +52,7 @@ class HelloKotlin86 {
     }
 
     /**
-     * 输出list1中,字符串数量为偶数的字符
+     * 输出list1中,字符串数长度为偶数的字符
      * 输出:
      * [ab, abcd]
      */
