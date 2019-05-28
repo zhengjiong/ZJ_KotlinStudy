@@ -19,7 +19,9 @@ import kotlin.reflect.KProperty1
 
 fun main(args: Array<String>) {
     val demo = HelloKotlin87()
-    demo.test1()
+    //demo.test1()
+    //demo.test2()
+    demo.test3()
 }
 
 val a = 3
@@ -36,6 +38,9 @@ class HelloKotlin87 {
          */
         println(::a)
 
+
+        val referenceB1: KProperty1<HelloKotlin87, Int> = HelloKotlin87::b
+
         /**
          * KProperty0是没有任何接收者的属性:
          * 包级属性或者拥有一个属性绑定在他上面了
@@ -43,7 +48,6 @@ class HelloKotlin87 {
          * Such property is either originally declared in a receiverless context such as a package,
          * or has the receiver bound to it.
          */
-        val referenceB1: KProperty0<Int> = ::b
         val referenceB2: KProperty0<Int> = this::b
 
         /**
@@ -56,7 +60,7 @@ class HelloKotlin87 {
          * 输出:
          * val com.zj.example.kotlin.shengshiyuan.helloworld.HelloKotlin87.b: kotlin.Int
          */
-        println(::b)
+        println(this::b)
 
         /**
          * 输出:
@@ -69,5 +73,38 @@ class HelloKotlin87 {
          * a
          */
         println(::a.name)
+    }
+
+    /**
+     * KProperty0实现了() -> R接口
+     * KProperty1<String, Int>实现了(T) -> R接口
+     */
+    fun test2() {
+        val referenceA1: KProperty0<Int> = this::b
+        val referenceA2: () -> Int = this::b
+
+
+        val referenceB1: KProperty0<Int> = ::a
+        val referenceB2: () -> Int = ::a
+
+        val referenceC1: KProperty1<String, Int> = String::length
+        val referenceC2: (String) -> Int = String::length
+    }
+
+    /**
+     * 因为KProperty1<String, Int>实现了(String) -> Int接口,
+     * 所以可以将其传入map()中
+     */
+    fun test3() {
+        val reference: KProperty1<String, Int> = String::length
+        val list1 = listOf("a", "ab", "abc", "abcd")
+        val list2 = list1.map(reference)
+        val list3 = list1.map(String::length)
+
+        /**
+         * 输出:
+         * [1, 2, 3, 4]
+         */
+        println(list2)
     }
 }
