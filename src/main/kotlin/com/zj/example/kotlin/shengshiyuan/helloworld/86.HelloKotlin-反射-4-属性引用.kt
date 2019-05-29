@@ -8,8 +8,9 @@ import kotlin.reflect.KProperty1
  *
  * 属性引用的用法与函数(方法)引用的用法完全一致, 都是通过 ::的形式来引用
  *
- * ::a表示类型KProperty<Int>的属性对象,我们可以通过get()来获取其值,
- * 也可以通过name属性来获取名字
+ * 表达式::a表示类型KProperty<Int>的属性对象,我们可以通过get()来获取其值,也可以通过name属性来获取名字.
+ *
+ * 对于可变属性来说, 比如 var b = 3, ::b返回的是类型KMutableProperty<Int>的值,它拥有一个set()方法.
  *
  * KProperty代表的是一个属性, 这个类的实例是通过:: 这个运算符来获取的
  *
@@ -21,7 +22,7 @@ fun main(args: Array<String>) {
     val demo = HelloKotlin87()
     //demo.test1()
     //demo.test2()
-    demo.test3()
+    //demo.test3()
 }
 
 val a = 3
@@ -39,6 +40,7 @@ class HelloKotlin87 {
         println(::a)
 
 
+        //注意referenceB1和referenceB2的区别
         val referenceB1: KProperty1<HelloKotlin87, Int> = HelloKotlin87::b
 
         /**
