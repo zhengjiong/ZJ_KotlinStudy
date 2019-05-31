@@ -1,5 +1,6 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld
 
+import kotlin.reflect.KMutableProperty1
 import kotlin.reflect.KProperty0
 import kotlin.reflect.KProperty1
 
@@ -14,6 +15,8 @@ import kotlin.reflect.KProperty1
  *
  * KProperty代表的是一个属性, 这个类的实例是通过:: 这个运算符来获取的
  *
+ * 要想访问一个类当中的成员属性, 需要使用全限定名称,比如:HelloKotlin87::c
+ *
  * CreateTime: 2019/5/24  16:27
  * @author 郑炯
  */
@@ -23,12 +26,27 @@ fun main(args: Array<String>) {
     //demo.test1()
     //demo.test2()
     //demo.test3()
+    demo.test4()
+
+    //要想访问一个类当中的成员属性, 需要使用全限定名称,比如:HelloKotlin87::c
+    val cProperty1: KMutableProperty1<HelloKotlin87, Int> = HelloKotlin87::c
+    /**
+     * 设置demo中c的值为4
+     */
+    cProperty1.set(demo, 4)
 }
 
 val a = 3
 
+val String.firstChar: Char
+    get() {
+        return this[0]
+    }
+
+
 class HelloKotlin87 {
     val b = 3
+    var c = 3
     fun test1() {
 
         //变量的类型
@@ -40,6 +58,9 @@ class HelloKotlin87 {
         println(::a)
 
 
+        /**
+         * 要想访问一个类当中的成员属性, 需要使用全限定名称
+         */
         //注意referenceB1和referenceB2的区别
         val referenceB1: KProperty1<HelloKotlin87, Int> = HelloKotlin87::b
 
@@ -75,6 +96,11 @@ class HelloKotlin87 {
          * a
          */
         println(::a.name)
+
+        /**
+         * 设置c的值
+         */
+        println(::c.set(4))
     }
 
     /**
@@ -108,5 +134,23 @@ class HelloKotlin87 {
          * [1, 2, 3, 4]
          */
         println(list2)
+    }
+
+    //使用反射的形式调用扩展属性
+    fun test4() {
+        println("---------------------test4---------------------")
+        val a = "abc"
+
+        //1.普通形式调用扩展属性
+        println(a.firstChar)
+
+        //2.使用反射的形式调用扩展属性(使用不带接收者的KProperty0<Char>)
+        val kProperty0: KProperty0<Char> = a::firstChar
+        println(kProperty0.get())
+
+        //3.使用带接收者的KProperty1<String, Char>, 调用扩展属性
+        val kProperty1: KProperty1<String, Char> = String::firstChar
+        println(kProperty1.get(a))
+
     }
 }
