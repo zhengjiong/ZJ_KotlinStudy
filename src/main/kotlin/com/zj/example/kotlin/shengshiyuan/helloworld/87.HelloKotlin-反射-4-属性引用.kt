@@ -100,7 +100,7 @@ class HelloKotlin87 {
         /**
          * 设置c的值
          */
-        println(::c.set(4))
+        println(this::c.set(4))
     }
 
     /**
