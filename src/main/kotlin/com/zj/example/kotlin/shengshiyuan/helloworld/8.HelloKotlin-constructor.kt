@@ -55,7 +55,7 @@ private class Person1 constructor(username: String) {
     }
 
     /**
-     * 会先调用this(username)主构造方法,然后init,最后再调用次构造方法
+     * 会先调用this(username)主构造方法,init在编译后会成为主构造方法的一部分,最后再调用次构造方法
      */
     constructor(username: String, age: Int) : this(username) {
         println("child constructor $username , ${this.age}")
