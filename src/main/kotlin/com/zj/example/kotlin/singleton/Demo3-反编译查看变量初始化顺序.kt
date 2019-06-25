@@ -36,7 +36,7 @@ fun main(args: Array<String>) {
       }
    }
  */
-open class Singleton2 private constructor() {
+open class Singleton2 constructor() {
 
     init {
         println("Singleton2 init")
@@ -50,4 +50,10 @@ open class Singleton2 private constructor() {
     }
 
 
+}
+
+object Instance2 : Singleton2() {
+    init {
+        println("Instance init")
+    }
 }
