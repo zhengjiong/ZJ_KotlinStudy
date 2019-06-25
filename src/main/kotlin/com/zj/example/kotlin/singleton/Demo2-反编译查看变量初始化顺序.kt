@@ -28,27 +28,30 @@ class Singleton1 private constructor() {
     /*
      companion object的init方法和变量初始化反编译成java后会出现在Singleton1的static{}静态代码块中,并且按照声明的顺序执行,如下:
        private Singleton1() {
-              String var1 = "init";
-              System.out.println(var1);
+          String var1 = "init";
+          System.out.println(var1);
        }
 
        static {
           String var0 = "companion init1";
-          System.out.println(var0); //先输出companion init1
-          Singleton1 var4 = new Singleton1();//执行构造函数,输出init
-          String var2 = "also";
-          System.out.println(var2);//输出also
+          System.out.println(var0);
+          Singleton1 var4 = new Singleton1();
+          String var2 = "instance also";
+          System.out.println(var2);
           instance = var4;
           var0 = "companion init2";
-          System.out.println(var0);//输出companion init2
-          a2 = new Singleton1.A();
+          System.out.println(var0);
+          Singleton1.A var5 = new Singleton1.A();
+          var2 = "a2 slso";
+          System.out.println(var2);
+          a2 = var5;
        }
      */
     companion object {
         var a1 = A()
 
         init {
-            println("companion init1")
+            println("companion iit1")
         }
 
         val instance: Singleton1 = Singleton1().also { println("instance also") }
