@@ -40,7 +40,7 @@ class SingletonA {
 
     /**
      * 该Instantce对象会被编译成一个静态内部类: public static final class Instance
-     * 会在构造方法第一行代码把自己(this)赋值给自己的一个静态变量保存
+     * 会在构造方法第一行代码把自己(this)赋值给自己的一个静态变量保存, 之后按顺序执行
      * 看最底部反编译后的代码.
      */
     object Instance {
@@ -69,6 +69,7 @@ class SingletonA {
 }
 
 class TestA {
+    //这里获取SingletonA.Instance.instance是为null, 因为SingletonA的构造方法还没有执行完成
     val singletonA = SingletonA.Instance.instance.also {
         println("TestA also $it" )//TestA also null
     }

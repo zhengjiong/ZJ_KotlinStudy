@@ -11,10 +11,7 @@ package com.zj.example.kotlin.singleton
 
  */
 fun main(args: Array<String>) {
-    //println(SingletonB.Instance.instance.testA.b)
-    println("p1-" + SingletonB.Instance.instance.testB)
-    println("p2-" + SingletonB.Instance.instance.testB.singletonB)
-    SingletonB.Instance.instance.testB.print1()
+
 }
 
 class SingletonB {
