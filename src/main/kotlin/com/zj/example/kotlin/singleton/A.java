@@ -5,18 +5,41 @@ package com.zj.example.kotlin.singleton;
  *
  * @author 郑炯
  */
-public class A {
-    C c = new C();
+
+
+/*
+
+    b
+    c
+    a
+
+ */
+class A1 {
+    public static void main(String[] args) {
+        new A1();
+    }
+
+
+    public A1() {
+        System.out.println("a");
+    }
+
+    B b1 = new B();
+
+
 }
 
 class B {
     C c;
 
     B() {
+        System.out.println("b");
         this.c = new C();
     }
 }
 
 class C {
-
+    C() {
+        System.out.println("c ");
+    }
 }

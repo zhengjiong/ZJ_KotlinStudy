@@ -12,6 +12,9 @@ package com.zj.example.kotlin.singleton
  * child init
  */
 fun main(args: Array<String>) {
+    /**
+     * Demo10的init方法不会被执行
+     */
     Demo10.Instance
 }
 
