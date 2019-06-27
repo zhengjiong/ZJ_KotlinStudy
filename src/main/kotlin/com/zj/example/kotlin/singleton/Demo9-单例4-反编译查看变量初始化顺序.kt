@@ -12,7 +12,21 @@ fun main(args: Array<String>) {
 }
 
 open class Demo9 private constructor() {
-    object Instance : Demo9()
+
+    init {
+        println("Demo9 init")
+    }
+
+    /**
+     * Instance会被编译成static final的静态内部类并继承于Demo9,
+     * 生成一个static代码块,类初始化的时候会执行static块调用自身的构造方法,
+     * 构造方法会先调用父类的构造, 然后在把自己的实例保存在自身的静态变量中.
+     */
+    object Instance : Demo9(){
+        init {
+            println("child init")
+        }
+    }
 }
 
 /*
@@ -38,7 +52,6 @@ open class Demo9 private constructor() {
           }
        }
     }
-
 
 
  */
