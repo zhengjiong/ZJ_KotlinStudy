@@ -6,7 +6,7 @@ package com.zj.example.kotlin.singleton
  * Demo11 init
  */
 fun main(args: Array<String>) {
-    Demo11.demo11
+    Demo11.Companion
 }
 
 open class Demo11 private constructor() {
@@ -15,13 +15,18 @@ open class Demo11 private constructor() {
         println("Demo11 init")
     }
 
+    /**
+     * companion object会被编译为Companion静态内部类, 并且
+     * 在Demo11中也生成一个静态变量
+     */
     companion object {
         init {
             println("companion init")
         }
 
         /**
-         * 该变量会被编译到Demo11中成为静态变量
+         * 该变量会被编译到Demo11中成为静态变量,并且在static代码块中完成初始化
+         * Companion中会生成获取该静态变量的get方法
          */
         val demo11 = Demo11()
     }
