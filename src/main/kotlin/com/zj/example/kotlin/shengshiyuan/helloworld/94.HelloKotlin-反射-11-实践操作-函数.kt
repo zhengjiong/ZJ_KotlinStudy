@@ -22,6 +22,15 @@ fun main(args: Array<String>) {
     val test2Function = kClass.functions.find { it.name == "test2" }
     //输出: name=zhengjiong
     test2Function?.call(demo, "zhengjiong")
+
+
+    //上面是通过反射的方式调用方法
+    println("---------------------------")
+    //下面是通过方法引用的方式调用方法
+    val test1Function1 = HelloKotlin94::test1
+    val test2Function1 = HelloKotlin94::test2
+    test1Function1.call(demo)
+    test2Function1.call(demo, "zhengjiong")
 }
 
 class HelloKotlin94 {
