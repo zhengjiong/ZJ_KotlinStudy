@@ -19,7 +19,9 @@ fun myMethod1(args: (x: Int) -> HelloKotlin89) {
 
 fun main(args: Array<String>) {
     /**
-     * 获取HelloKotlin89的构造方法引用
+     * 获取HelloKotlin89的构造方法引用,
+     * 这种方式只有类仅仅只拥有一个构造方法的时候才可以使用,
+     * 如果多个是能使用93.HelloKotlin的办法.
      */
     val a1: KFunction1<Int, HelloKotlin89> = ::HelloKotlin89
     val a2: (Int) -> HelloKotlin89 = ::HelloKotlin89
