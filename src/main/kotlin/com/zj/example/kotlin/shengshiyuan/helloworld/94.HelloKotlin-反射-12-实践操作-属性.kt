@@ -37,6 +37,14 @@ fun main(args: Array<String>) {
 
         //nameProperty.set(demo, "小猫")
     }
+
+    //上面是使用反射的方式调用属性name
+    println("-------------------------------")
+    //下面是通过属性引用的方式调用属性
+    val nameKProperty1 = HelloKotlin95::name
+    println(nameKProperty1.get(demo))
+    nameKProperty1.set(demo, "zhengjiong")
+    println(nameKProperty1.get(demo))
 }
 
 class HelloKotlin95 {
