@@ -3,7 +3,7 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 import kotlin.reflect.*
 
 /**
- * 一个类不论有多少实例, 他们的KClass实例都是同一个对象!
+ * 一个类不论有多少实例, 他们的KClass实例都是同一个对象!, 这里java也是一样一个类不论有多少实例他们的java Class也是同一个对象
  * kotlin:KClass,  KFunction,  KProperty
  * java:  Class ,  Method,     Field
  * Created by zhengjiong
