@@ -7,11 +7,11 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
  */
 
 fun main(args: Array<String>) {
-    val demo = Demo101()
+    val demo = Demo104()
     demo.test1()
 }
 
-class Demo101 {
+class Demo104 {
 
     /*
     创建字符串有两种方式：两种内存区域（pool,heap）
