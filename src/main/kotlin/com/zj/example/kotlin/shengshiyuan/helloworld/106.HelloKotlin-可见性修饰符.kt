@@ -10,55 +10,26 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 /*
 Kotlin 中有四种可见性修饰符：
 
-public：公开，可见性最大，哪里都可以引用。
-private：私有，可见性最小，根据声明位置不同可分为类中可见和文件中可见。
-protected：保护，相当于 private + 子类可见。
-internal：内部，仅对 module 内可见。
+1.public：公开，可见性最大，哪里都可以引用。kotlin不写默认就是public
 
+2.private：私有，可见性最小.
+        Java 中的 private 表示类中可见，作为内部类时对外部类「可见」,在 Java 中，外部类可以访问内部类的 private 变量。
+        Kotlin 中的 private 表示类中或所在文件内可见，作为内部类时对外部类「不可见」,在 Kotlin 中，外部类不可以访问内部类的 private 变量。
 
-相比 Java 少了一个 default 「包内可见」修饰符，多了一个 internal「module 内可见」修饰符。
-这一节结合例子讲讲 Kotlin 这四种可见性修饰符，以及在 Kotlin 和 Java 中的不同。
+3.protected：保护
+        Java 中 protected 表示包内可见 + 子类可见。
+        Kotlin 中 protected 表示 private + 子类可见。
+        Kotlin 相比 Java protected 的可见范围收窄了，原因是 Kotlin 中不再有「包内可见」的概念了，相比 Java 的可见性着眼于 package，Kotlin 更关心的是 module。
 
-    先来看看 public：
-        Java 中没写可见性修饰符时，表示包内可见，只有在同一个 package 内可以引用：
-        ☕️                         👇
-        package org.kotlinmaster.library;
-        // 没有可见性修饰符
-        class User {
-        }
-        ☕️                      // 👇 和上面同一个 package
-        package org.kotlinmaster.library;
-        ​
-        public class Example {
-            void method() {
-                new User(); // success
-            }
-        }
-        ☕️
-        package org.kotlinmaster;
-                            // 👆 和上面不是一个 package
-        import org.kotlinmaster.library.User;
-                                  👆
-        public class OtherPackageExample {
-            void method() {
-                new User(); // compile-error: 'org.kotlinmaster.library.User' is not public in 'org.kotlinmaster.library'. Cannot be accessed from outside package
-            }
-        }
-        package 外如果要引用，需要在 class 前加上可见性修饰符 public 表示公开。
+4.internal：内部，仅对 module 内可见。kotlin独有.internal 表示修饰的类、函数仅对 module 内可见，这里的 module 具体指的是一组共同编译的 kotlin 文件，
+        常见的形式有：
+            Android Studio 里的 module
+            Maven project
 
-        Kotlin 中如果不写可见性修饰符，就表示公开，和 Java 中 public 修饰符具有相同效果。在 Kotlin 中 public 修饰符「可以加，但没必要」。
-
-
-
-
-    internal:
-        internal 表示修饰的类、函数仅对 module 内可见，这里的 module 具体指的是一组共同编译的 kotlin 文件，常见的形式有：
-
-        Android Studio 里的 module
-        Maven project
-        我们常见的是 Android Studio 中的 module 这种情况，Maven project 仅作了解就好，不用细究。
-
-        internal 在写一个 library module 时非常有用，当需要创建一个函数仅开放给 module 内部使用，不想对 library 的使用者可见，这时就应该用  internal 可见性修饰符。
+5.java如果不写 就是default: 表示在同一个package中可见(必须是同包名), kotlin没有default
+        为什么会弃用掉包内可见呢？我觉得有这几个原因：
+            Kotlin 鼓励创建 top-level 函数和属性，一个源码文件可以包含多个类，使得 Kotlin 的源码结构更加扁平化，包结构不再像 Java 中那么重要。
+            为了代码的解耦和可维护性，module 越来越多、越来越小，使得 internal 「module 内可见」已经可以满足对于代码封装的需求。
 
 
  */
