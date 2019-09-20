@@ -55,7 +55,7 @@ public class Test1 {
         //Plate<Food> p2 = new Plate<Apple>(new Apple());       //error
         //Plate<Apple> p3 = new Plate<Apple>(new Apple());      //error
 
-        Plate<Fruit> p4 = new Plate<Fruit>(new Apple());//success
+        Plate<Fruit> p4 = new Plate<Fruit>(new Apple());//success, 这里正确是因为把子类赋值给父类本来就是正确的
     }
 
     /**
