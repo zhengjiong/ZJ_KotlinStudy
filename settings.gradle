@@ -1,2 +1,2 @@
-rootProject.name = 'ZJ_KotlinStudy'
-
+include ':app', ':java'
+rootProject.name='KotlinStudy'
