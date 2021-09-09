@@ -1,6 +1,5 @@
 package com.zj.example.kotlin.basicsknowledge
 
-import com.sun.org.apache.xpath.internal.functions.Function2Args
 
 /**
  * Created by zhengjiong

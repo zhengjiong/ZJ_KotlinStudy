@@ -2,7 +2,6 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test1
 
 import com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test2.Plate1
 import com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test2.Plate2
-import org.omg.CORBA.Object
 
 /**
  *
