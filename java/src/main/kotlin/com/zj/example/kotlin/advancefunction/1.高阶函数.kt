@@ -35,7 +35,7 @@ fun main(vararg a: String) {
     testFunction1.invoke()
     testFunction11.invoke()
 
-    //错误, 编译不过
+    //错误, 编译不过.
     //val testFunction2: () -> Unit = AdvanceFunctionTest1::test
 
     val testFunction22: KFunction1<AdvanceFunctionTest1, Unit> = AdvanceFunctionTest1::test
