@@ -1,6 +1,8 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld
 
 import kotlin.reflect.KFunction
+import kotlin.reflect.KFunction1
+import kotlin.reflect.KFunction2
 
 /**
  * 函数 (方法) 引用
@@ -25,6 +27,10 @@ private fun multiplyBy3(x: Int): Int {
 
 private fun multiplyBy3(x: String): Int {
     return x.toIntOrNull() ?: 0 * 3
+}
+
+private fun String.multiplyBy4(): Int {
+    return this.toIntOrNull() ?: 0 * 3
 }
 
 class HelloKotlin85 {
@@ -61,14 +67,37 @@ class HelloKotlin85 {
     }
 
     fun test4() {
+        val list1 = listOf<String>("1", "2", "3")
+        val list2 = listOf<String>("1", "2", "3")
+        val list3 = listOf<String>("1", "2", "3")
+
+        //这三种都是一样的
+        val functionReference1: (String) -> Int = String::multiplyBy4
+        val functionReference2: String.() -> Int = String::multiplyBy4
+        val functionReference3: KFunction1<String, Int> = String::multiplyBy4
+        list1.map(functionReference1)
+        list2.map(functionReference2)
+        list3.map(functionReference3)
+    }
+
+    fun test5() {
 
         val reference1: (Int) -> Int = ::multiplyBy3
         val reference2: (String) -> Int = ::multiplyBy3
 
         //该方法如果位于一个类中需要加类名., 如果是包级函数就不需要加类名
-        val reference3: HelloKotlin85.() -> Unit = HelloKotlin85::test4
+        val reference3: HelloKotlin85.() -> Unit = HelloKotlin85::test5
         val reference4: String.(Int) -> Char = String::get
         //println(reference1)
 
+    }
+
+    fun test6() {
+        val reference = String::compareTo
+        val reference5: KFunction2<String, String, Int> = String::compareTo
+        val reference3: (String, String) -> Int = String::compareTo
+        val reference4: String.(String) -> Int = String::compareTo
+
+        reference3.invoke("aa", "bb")
     }
 }

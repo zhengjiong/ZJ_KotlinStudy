@@ -124,7 +124,11 @@ class HelloKotlin87 {
      * 所以可以将其传入map()中
      */
     fun test3() {
+        //reference、reference1、reference2都是等价的
         val reference: KProperty1<String, Int> = String::length
+        val reference1: (String) -> Int = String::length
+        val reference2: String.() -> Int = String::length
+
         val list1 = listOf("a", "ab", "abc", "abcd")
         val list2 = list1.map(reference)
         val list3 = list1.map(String::length)
@@ -134,6 +138,11 @@ class HelloKotlin87 {
          * [1, 2, 3, 4]
          */
         println(list2)
+
+        val reference3: (String, String) -> Int = String::compareTo
+        //val reference3: String.(String) -> Int = String::compareTo
+        //val reference3:KFunction2<String,String,Int> = String::compareTo
+        reference3.invoke("aa", "bb")
     }
 
     //使用反射的形式调用扩展属性
