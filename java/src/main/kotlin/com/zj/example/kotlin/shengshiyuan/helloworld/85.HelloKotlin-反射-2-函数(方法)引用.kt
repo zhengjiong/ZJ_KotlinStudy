@@ -1,6 +1,7 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld
 
 import kotlin.reflect.KFunction
+import kotlin.reflect.KFunction0
 import kotlin.reflect.KFunction1
 import kotlin.reflect.KFunction2
 
@@ -21,6 +22,10 @@ fun main(args: Array<String>) {
     demo.test4()
 }
 
+fun empty() {
+
+}
+
 private fun multiplyBy3(x: Int): Int {
     return x * 3
 }
@@ -33,8 +38,21 @@ private fun String.multiplyBy4(): Int {
     return this.toIntOrNull() ?: 0 * 3
 }
 
-class HelloKotlin85 {
+fun test52() {
+    val reference32 = HelloKotlin85::test5
+}
 
+class HelloKotlin85 {
+    companion object {
+        @JvmStatic
+        fun test51() {
+            val reference30: HelloKotlin85.() -> Unit = HelloKotlin85::test5
+            val reference31: (HelloKotlin85) -> Unit = HelloKotlin85::test5
+            val reference32 = HelloKotlin85::test5
+            val reference33: KFunction1<HelloKotlin85, Unit> = HelloKotlin85::test5
+            val reference5: () -> Unit = ::empty
+        }
+    }
 
     /**
      * 重要
@@ -85,9 +103,20 @@ class HelloKotlin85 {
         val reference1: (Int) -> Int = ::multiplyBy3
         val reference2: (String) -> Int = ::multiplyBy3
 
-        //该方法如果位于一个类中需要加类名., 如果是包级函数就不需要加类名
-        val reference3: HelloKotlin85.() -> Unit = HelloKotlin85::test5
+        //该方法如果位于一个类中需要加类名, 如果是包级函数就不需要加类名
+        val reference30: HelloKotlin85.() -> Unit = HelloKotlin85::test5
+        val reference31: (HelloKotlin85) -> Unit = HelloKotlin85::test5
+        val reference32 = HelloKotlin85::test5
+        val reference35: KFunction1<HelloKotlin85, Unit> = HelloKotlin85::test5
+
+        val reference33 = ::test5
+        val reference34: KFunction0<Unit> = ::test5
+        val reference36: () -> Unit = ::test5
+
+        val reference5: () -> Unit = ::empty
+
         val reference4: String.(Int) -> Char = String::get
+        val reference41:(String, Int)->Char = String::get
         //println(reference1)
 
     }

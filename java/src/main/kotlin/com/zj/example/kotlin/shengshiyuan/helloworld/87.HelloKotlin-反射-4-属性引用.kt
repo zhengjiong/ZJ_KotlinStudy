@@ -118,7 +118,6 @@ class HelloKotlin87 {
         val referenceC1: KProperty1<String, Int> = String::length
         val referenceC2: (String) -> Int = String::length
     }
-
     /**
      * 因为KProperty1<String, Int>实现了(String) -> Int接口,
      * 所以可以将其传入map()中
@@ -161,5 +160,27 @@ class HelloKotlin87 {
         val kProperty1: KProperty1<String, Char> = String::firstChar
         println(kProperty1.get(a))
 
+    }
+
+    fun test5() {
+        fun a(funParams: (Int) -> String): String {
+            return funParams(1)
+        }
+
+        val b: (Int) -> String = {
+            it.toString()
+        }
+
+        fun c(params: Int): String {
+            return params.toString()
+        }
+
+        a(fun(param: Int): String {
+            return param.toString()
+        })
+
+        val value = a(b)
+
+        val value2 = a(::c)
     }
 }
