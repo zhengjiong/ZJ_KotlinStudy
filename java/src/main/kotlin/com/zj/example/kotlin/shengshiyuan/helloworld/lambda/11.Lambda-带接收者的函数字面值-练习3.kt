@@ -28,6 +28,7 @@ private fun test2() {
         //报错,这里直接执行init方法会报错, 因为init方法是扩展出来的, 必须使用Html2对象执行该方法
         //init()
         val html2 = Html2()
+        init(html2)
         html2.init()
         return html2
     }

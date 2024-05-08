@@ -68,6 +68,7 @@ fun bindResource(id: ResourceID): ResourceLoader {
 class MyUI {
     val image by bindResource(ResourceID())
     val text by bindResource(ResourceID())
+    val image2 by DellImpl(ResourceID())
 }
 
 fun main(args: Array<String>) {
@@ -81,6 +82,7 @@ fun main(args: Array<String>) {
          */
         println(ui.image)
         println(ui.text)
+        println(ui.image2)
     } catch (e: Exception) {
         println(e.message)
     }

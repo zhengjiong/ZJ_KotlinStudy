@@ -13,6 +13,7 @@ fun main(vararg args: String) {
     val html = fun(init: Html.() -> Unit): Html {
         val html = Html()       // 创建接收者对象
         html.init()             // 将该接收者对象传给该 lambda
+        init.invoke(html)
         return html
     }
     val html2 = Html()

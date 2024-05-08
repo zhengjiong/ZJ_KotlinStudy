@@ -27,10 +27,14 @@ class HelloKotlin_属性委托7 {
     class People {
         val age by PeopleLauncher()
         val address by PeopleLauncher()
+        val age2 by AgeDelegate2()
+        val age3 by AgeDelegate3()
     }
 
     class PeopleLauncher {
         /**
+         * 方法名必须是provideDelegate,参数和ReadOnlyProperty中的getValue一样
+         *
          * 通过provideDelegate方法来判断到底使用哪个委托, 或者这里也可以加一些验证属性或者值的方法, 看44.HelloKotlin-属性委托8
          */
         operator fun provideDelegate(thisRef: People, property: KProperty<*>): ReadOnlyProperty<People, *> {
@@ -56,10 +60,30 @@ class HelloKotlin_属性委托7 {
 
     }
 
+    class AgeDelegate2 {
+        var value: Int = 99
+
+        operator fun getValue(people: People, property: KProperty<*>): Any {
+            return value
+        }
+    }
+
+    class AgeDelegate3 {
+        var value: Int = 0
+            get() {
+                return 39
+            }
+        //底部使用扩展方法实现getValue
+    }
+
     class AddressDelegate : ReadOnlyProperty<People, String> {
         override fun getValue(thisRef: People, property: KProperty<*>): String {
             return "锦江区";
         }
 
     }
+}
+
+private operator fun HelloKotlin_属性委托7.AgeDelegate3.getValue(people: HelloKotlin_属性委托7.People, property: KProperty<*>): Any {
+    return value
 }

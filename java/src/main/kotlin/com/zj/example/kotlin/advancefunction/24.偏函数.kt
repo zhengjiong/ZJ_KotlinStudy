@@ -46,6 +46,7 @@ val makeString = fun(byteArray: ByteArray, charset: Charset): String {
  * makeStringToGBK就是makeString这个函数的偏函数
  */
 val makeStringToGBK = makeString.partial2(charset("GBK"))
+val makeStringToGBK2 = makeString.partial4(charset("GBK"))
 
 /**
  * 2.偏函数(定义函数的方法)
@@ -59,6 +60,15 @@ fun makeStringToGBK2(b:ByteArray): String {
  *
  */
 fun <P1, P2, R> Function2<P1, P2, R>.partial2(p2: P2) = fun(p1: P1) = this(p1, p2)
+fun <P1, P2, R> Function2<P1, P2, R>.partial3(p2: P2) : (P1)->R
+        = fun(p1: P1) : R
+        = this(p1, p2)
+
+fun <P1, P2, R> Function2<P1, P2, R>.partial4(p2: P2): (P1)-> R {
+    return fun(p1:P1):R{
+        return this(p1,p2)
+    }
+}
 
 /**
  * 将一个3个参数的函数转换为3个1个参数的函数:叫currying函数(科理化函数)

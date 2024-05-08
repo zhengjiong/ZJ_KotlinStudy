@@ -56,6 +56,9 @@ fun Function1<Int, Int>.andThen(action: Function1<Int, Int>): Function1<Int, Int
  * Function1<Int, Int>代表要给这种类型的函数扩展函数, 也就是给add5扩展函数, toString是不会有扩展函数的因为类型不一样
  */
 infix fun Function1<Int, Int>.andThenToString(action: Function1<Int, String>): Function1<Int, String> {
+    /*return {it:Int->
+        action.invoke(this.invoke(it))
+    }*/
     return fun(x: Int): String {
         return action.invoke(this.invoke(x))
     }

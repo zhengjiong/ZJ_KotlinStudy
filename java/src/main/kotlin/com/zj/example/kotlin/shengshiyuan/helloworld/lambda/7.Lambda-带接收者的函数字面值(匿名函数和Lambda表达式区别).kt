@@ -63,5 +63,31 @@ class Lambda_7 {
         }
 
         println(1.add2(1))
+        println(add2(1, 1))
     }
+}
+
+class FunWithReceiver {
+    fun innerFun(param: Int): Int {
+        return 1
+    }
+}
+
+fun firstParam(receiver: FunWithReceiver, x: Int): Int {
+    return 2
+}
+//https://zhuanlan.zhihu.com/p/539356738
+fun receiverTest() {
+    val receiver = FunWithReceiver()
+    val local1: FunWithReceiver.(Int) -> Int = ::firstParam
+    receiver.local1(1)     //正确
+    local1(receiver, 1)    //正确，如果函数类型是带接收者的函数，接收者可以作为第一个参数传入
+    val local2: (FunWithReceiver, Int) -> Int = FunWithReceiver::innerFun  //正确
+    val local5: FunWithReceiver.(Int) -> Int = FunWithReceiver::innerFun   //正确
+    //receiver.local2(1)     //错误，非带接收者的函数类型，不能以接收者加点的方式打开
+    local2(receiver, 1)    //正确，如果函数类型是带接收者的函数，接收者可以作为第一个参数传入
+    receiver.local5(1)      //正确
+    val local3 = FunWithReceiver::innerFun
+    //receiver.local3(1)     //错误，默认为非带接收者的函数类型，不能以接收者加点的方式打开
+    local3(receiver, 1)   //正确
 }

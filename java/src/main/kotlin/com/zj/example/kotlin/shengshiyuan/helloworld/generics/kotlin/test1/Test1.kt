@@ -67,6 +67,8 @@ class Test1 {
         var p2: Plate<in Fruit> = Plate<Fruit>(Apple())//success, 隐式转换成了Fruit
         var p3: Plate<in Fruit> = Plate<Fruit>(Apple() as Fruit)//success, p2相当于是这样强制转换
 
+        p2.set(Apple())
+        p3.set(Apple())
     }
 
     fun test5() {
@@ -77,5 +79,11 @@ class Test1 {
         val p2: Plate2<Fruit> = Plate2(Fruit())
         p2.set(Apple())
         p2.set(Fruit())
+
+    }
+
+    //泛型方法
+    fun <T> test6(t:T){
+
     }
 }

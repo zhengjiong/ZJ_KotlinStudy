@@ -37,7 +37,7 @@ class HelloKotlin65 {
         //true, x是Noting?类型的
         println(x is Nothing?)
     }
-
+    fun next(): Nothing = throw NoSuchElementException()
     /**
      * throw可以作为一个表达式, 返回类型为Noting
      */
@@ -77,3 +77,37 @@ class HelloKotlin65 {
         println(list1 is List<Nothing?>)
     }
 }
+
+class NothingDemo{
+    fun fail(): Nothing {
+        throw RuntimeException("Something went wrong")
+    }
+
+    fun fail2() {
+        throw RuntimeException("Something went wrong")
+    }
+
+    fun getStringExtra():String?{
+        return null
+    }
+
+    /**
+     * 如果 fail() 函数返回 Nothing，我们就不需要检查 data 是不
+     * 是 null, 要么data 不为 null，要么就抛出异常；
+     *
+     * 如果 fail() 函数返回 Unit，就会出现编译错误（类型不匹配：将 Unit 对象
+     * 赋给 String 对象），要的是 String，传入的却是 Unit，自然会出错。
+     */
+    fun test1(){
+        val data: String = getStringExtra() ?: fail()
+        println(data)
+    }
+
+    fun test2(){
+        //val data:String = getStringExtra() ?: fail2()
+        //println(data)
+    }
+
+}
+
+

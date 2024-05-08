@@ -19,6 +19,8 @@ fun main(vararg args: String) {
      * 普通函数如果想要调用扩展的方法需要加::代表使用该函数的引用,引用才能.出方法
      */
     println(::xyzAddNormal.curried()(1)(2)(3))
+    println(::xyzAddNormal.curried2()(1)(2)(3))
+    println(::xyzAddNormal.curried3()(1)(2)(3))
 
     /**
      * 2.匿名函数实现currying的方式
@@ -53,3 +55,25 @@ fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried()
         = fun(p2: P2)
         = fun(p3: P3)
         = this(p1, p2, p3)
+
+fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried2():(p1: P1)->(P2)->(P3)->R
+        = fun(p1: P1):(P2)->(P3)->R
+        = fun(p2: P2):(P3)->R
+        = fun(p3: P3):R
+        = this(p1, p2, p3)
+
+fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried3():(p1: P1)->((P2)->((P3)->R))
+        = fun(p1: P1):(P2)->((P3)->R)
+        = fun(p2: P2):(P3)->R
+        = fun(p3: P3):R
+        = this(p1, p2, p3)
+
+fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried4():(p1: P1)->(P2)->(P3)->R{
+    return fun(p1: P1):(P2)->(P3)->R{
+        return fun(p2: P2):(P3)->R{
+            return fun(p3: P3):R{
+                return this(p1, p2, p3)
+            }
+        }
+    }
+}

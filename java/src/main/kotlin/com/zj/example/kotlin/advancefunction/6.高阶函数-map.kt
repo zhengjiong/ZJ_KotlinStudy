@@ -5,7 +5,18 @@ package com.zj.example.kotlin.advancefunction
  * CreateTime: 17/9/28  10:37
  * @author 郑炯
  */
+fun anonymousWrapper(lambda: (Int) -> Int) {
+    lambda.invoke(1)
+}
 
+fun anonymousTest() {
+    val a:Unit = anonymousWrapper(fun (i: Int): Int {
+        return  i + 1
+    })
+    anonymousWrapper{
+        1
+    }
+}
 
 fun main(vararg args: String) {
     var e = MapFunctionExample()

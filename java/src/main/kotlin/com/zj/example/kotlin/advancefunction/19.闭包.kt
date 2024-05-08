@@ -33,12 +33,15 @@ fun main(vararg args: String) {
 
 fun makeFun(): () -> Unit {
     /**
-     * 执行f()的时候, makeFun函数的作用域并没有被释放掉, count还是继续存在
+     * 执行fun()的时候, makeFun函数的作用域并没有被释放掉, count还是继续存在
      */
     var count = 0
     return fun() {
         println(++count)
     }
+    /*return {
+        println(++count)
+    }*/
 }
 
 fun test1(): Iterable<Long> {

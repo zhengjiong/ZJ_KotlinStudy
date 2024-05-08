@@ -53,7 +53,7 @@ public class Test1 {
         //打开下面注释就可以看到报错
         //Plate<Fruit> p1 = new Plate<Apple>(new Apple());      //error
         //Plate<Food> p2 = new Plate<Apple>(new Apple());       //error
-        //Plate<Apple> p3 = new Plate<Apple>(new Apple());      //error
+        //Plate<Apple> p3 = new Plate<Apple>(new Apple());
 
         Plate<Fruit> p4 = new Plate<Fruit>(new Apple());//success, 这里正确是因为把子类赋值给父类本来就是正确的
     }
