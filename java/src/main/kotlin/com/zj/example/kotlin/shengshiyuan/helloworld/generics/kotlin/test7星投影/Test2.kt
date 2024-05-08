@@ -1,4 +1,4 @@
-package com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test7
+package com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test7星投影
 
 /**
  * Created by zhengjiong
