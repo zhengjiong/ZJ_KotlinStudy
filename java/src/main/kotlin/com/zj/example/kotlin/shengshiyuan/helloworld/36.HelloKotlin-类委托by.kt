@@ -9,13 +9,26 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 
 /*
     委托(delegation):
-    1.类委托
+    1.类委托(接口委托)
     2.属性委托
 
     类委托的原理:
     by关键字后面的对象实际上会被存储在类的内部,编译器则会将父接口中的所有方法实现出来,(可以反编译查看)
     并且将实现转移给委托对象来进行.
  */
+
+
+class User
+//接口委托主要用于对类的扩展, 可以添加其他功能
+class UserList(val users:List<User>) : List<User> by users {
+    fun isNothing():Boolean{
+        return users.isEmpty()
+    }
+
+    fun printSize(){
+        println("人数为:${users.size}")
+    }
+}
 
 class HelloKotlin_委托by {
     interface MyInterface {
