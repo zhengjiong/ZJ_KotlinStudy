@@ -25,4 +25,12 @@ class Test11_Reified {
             println(item)
         }
     }
+
+
+    /**
+     * 在本例中，printType函数接受重化类型参数T，并使用Kotlin的反射API在运行时打印类型T的名称。
+     */
+    inline fun <reified T> printType() {
+        println(T::class.simpleName)
+    }
 }
