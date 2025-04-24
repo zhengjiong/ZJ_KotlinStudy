@@ -2,7 +2,7 @@
  * inline、nolinline、crossinline
  *
  * inline: 通过内联 (即函数内容直插到调用处) 的方式来编译函数
- * noinline: 局部关掉这个优化，来摆脱 [不能把函数类型的参数当对象使用，的限制
+ * noinline: 局部关掉这个优化，来摆脱不能把函数类型的参数当对象使用的限制
  * crossinline: 让内联函数里的函数类型的参数可以被间接调用，代价是不能在 Lambda 表达式里使用 return
  *
  * CreateTime: 2024-05-08 10:46:35
@@ -54,4 +54,15 @@ class HelloKotlin_CrossInline {
         }
     }
 
+    inline fun fetchData(crossinline onSuccess: (String) -> Unit, crossinline onError: (Throwable) -> Unit) {
+        // 模拟异步操作（比如网络请求）
+        Thread {
+            try {
+                val data = "Data loaded"
+                onSuccess(data) // ✅ 使用crossinline或者noinline都可以,最好是用crossinline
+            } catch (e: Exception) {
+                onError(e) // ✅ 使用crossinline或者noinline都可以,最好是用crossinline
+            }
+        }.start()
+    }
 }
