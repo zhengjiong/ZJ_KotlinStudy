@@ -10,6 +10,8 @@ package com.zj.example.kotlin.shengshiyuan.helloworld.generics.kotlin.test7星�
 /**
  * star projection(星投影)
  *
+ * List<*> 等价于 var list2: List<out Any>
+ *
  * 1.Star<out T>: 如果T的上界是TUpper, 那么Star<*>就相当于Star<out TUpper?>, 这表示当T的类型未知时,你
  * 可以从Star<*>当中安全的读取TUpper类型的值.
  *

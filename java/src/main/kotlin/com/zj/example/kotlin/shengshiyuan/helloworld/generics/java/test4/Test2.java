@@ -1,5 +1,8 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld.generics.java.test4;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Created by zhengjiong
  * date: 2018/1/22 22:26
@@ -57,5 +60,19 @@ public class Test2 {
 
         //to.addAll2(from);   //error
         from.addAll2(to);   //success,因为Collection<Number>是Collection<Integer>的父类
+    }
+
+
+    Number copyAll3(List<? extends Number> to, List<? super Integer> from) {
+        //to.add(1);//编译错误
+        to.contains(1);
+
+        //return to.get(0);//编译正确
+
+        from.add(1);
+        //return from.get(0);//编译错误
+
+
+        return to.get(0);//编译正确
     }
 }
