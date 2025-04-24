@@ -11,6 +11,7 @@ fun main(args: Array<String>) {
     /**
      * 查找运算符对应的函数名请查看官方文档:
      * https://kotlinlang.org/docs/reference/operator-overloading.html#increments-and-decrements
+     * operator.png
      */
 
     var o1 = OperatorExample(1.0F)
