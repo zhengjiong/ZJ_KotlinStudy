@@ -4,12 +4,15 @@ import kotlin.properties.ReadOnlyProperty
 import kotlin.reflect.KProperty
 
 /**
+ * Kotlin提供委托.jpeg
  *
  * CreateTime: 18/4/18  09:41
  * @author 郑炯
  */
 
 /**
+ * Kotlin提供委托.jpeg
+ *
  * 提供委托 (providing a delegate)
  *
  * 通过定义provideDelegate operator, 我们可以扩展委托的创建逻辑过程。如果对象定义了

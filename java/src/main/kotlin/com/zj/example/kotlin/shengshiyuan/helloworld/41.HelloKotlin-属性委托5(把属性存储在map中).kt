@@ -10,6 +10,9 @@ import java.util.*
 
 
 /*
+
+    KotlinMap委托属性代码解析.jpeg
+
     map委托
 
     将属性存储到map中
@@ -21,6 +24,10 @@ import java.util.*
     map中key的名字要与类中属性的名字保持一致
  */
 
+/**
+ * 这段 Kotlin 代码定义了一个 Student 类，它使用委托属性（Delegated Properties）
+ * 从传入的 Map 中动态获取属性值。这是一种简洁的数据映射方式，常见于 JSON 解析或动态数据处理的场景。
+ */
 class Student(map: Map<String, Any?>) {
     val address: String by map
 
