@@ -70,6 +70,12 @@ fun <P1, P2, R> Function2<P1, P2, R>.partial4(p2: P2): (P1)-> R {
     }
 }
 
+/*
+    public interface Function2<in P1, in P2, out R> : Function<R> {
+        public operator fun invoke(p1: P1, p2: P2): R
+    }
+*/
+
 /**
  * 将一个3个参数的函数转换为3个1个参数的函数:叫currying函数(科理化函数)
  */

@@ -22,6 +22,10 @@ fun main(vararg args: String) {
     println(::xyzAddNormal.curried2()(1)(2)(3))
     println(::xyzAddNormal.curried3()(1)(2)(3))
 
+    val addFun: Function3<Int, Int, Int, String> = ::xyzAddNormal
+    val addFun2: (Int, Int, Int) -> String = ::xyzAddNormal
+    println(addFun == addFun2) //true
+
     /**
      * 2.匿名函数实现currying的方式
      * 不需要加::, 可以直接点出方法, 因为匿名函数是var本来就是一个引用
@@ -72,8 +76,13 @@ fun <P1, P2, P3, R> Function3<P1, P2, P3, R>.curried4():(p1: P1)->(P2)->(P3)->R{
     return fun(p1: P1):(P2)->(P3)->R{
         return fun(p2: P2):(P3)->R{
             return fun(p3: P3):R{
-                return this(p1, p2, p3)
+                return this(p1, p2, p3)//这里执行的是Function3的invoke方法
             }
         }
     }
 }
+/*
+    public interface Function3<in P1, in P2, in P3, out R> : Function<R> {
+        public operator fun invoke(p1: P1, p2: P2, p3: P3): R
+    }
+*/

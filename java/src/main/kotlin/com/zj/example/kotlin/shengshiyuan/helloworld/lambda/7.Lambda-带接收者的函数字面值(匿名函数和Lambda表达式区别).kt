@@ -91,3 +91,21 @@ fun receiverTest() {
     //receiver.local3(1)     //错误，默认为非带接收者的函数类型，不能以接收者加点的方式打开
     local3(receiver, 1)   //正确
 }
+
+fun Person.configure(block: Person.() -> Unit) {
+    block()  // 等价于 this.block()
+}
+
+fun test(){
+    val person = Person()
+    person.configure {
+        name = "Alice"  // 直接访问属性
+        age = 30
+    }
+}
+
+
+class Person{
+    lateinit var name: String
+    var age: Int = 0
+}

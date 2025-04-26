@@ -1,5 +1,6 @@
 package com.zj.example.kotlin.basicsknowledge
 
+import java.io.Serializable
 import kotlin.reflect.KProperty
 
 /**
@@ -40,6 +41,9 @@ class FieldDelegateExample {
      * var需要Delegate1实现setValue,getValue方法
      */
     var z: String by Delegate1()
+
+    //val只需要实现getValue
+    val y2: String by lazy2()
 }
 
 /**
@@ -64,4 +68,29 @@ class Delegate1 {
     operator fun setValue(thisRef: Any?, property: KProperty<*>, value: String) {
         this.value = value
     }
+}
+
+private fun lazy2():Delegate2<String>{
+    return Delegate2<String>{
+        "abc"
+    }
+}
+
+class Delegate2<out T>(init: () -> T) : Lazy<T>, Serializable {
+    private var init: (() -> T)? = init
+    //这里名字可以不叫value, 但是下面必须用getValue和setValue并且加operator
+    override val value: T
+        get(){
+            return init!!.invoke()
+        }
+
+    override fun isInitialized(): Boolean {
+        return true
+    }
+}
+
+//使用这个Lazy2会报错,必须使用系统提供的Lazy,原因未知
+interface Lazy2<out T> {
+    val value: T
+    fun isInitialized(): Boolean
 }

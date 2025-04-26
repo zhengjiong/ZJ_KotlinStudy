@@ -30,6 +30,15 @@ fun main(vararg a: String) {
     val testFunction1: KFunction0<Unit> = advanceFunctionTest1::test
     val testFunction11: () -> Unit = advanceFunctionTest1::test
 
+    val testFunction111: AdvanceFunctionTest1.() -> Unit = AdvanceFunctionTest1::test
+    val testFunction1111: (AdvanceFunctionTest1) -> Unit = AdvanceFunctionTest1::test
+
+    testFunction111(AdvanceFunctionTest1())
+    testFunction1111(AdvanceFunctionTest1())
+
+    AdvanceFunctionTest1().testFunction111()
+    //AdvanceFunctionTest1().testFunction1111()//编译错误
+
     //下面两个方法执行的hashcode相同,这里是和类名拿属性引用不同的地方,这里
     //执行的相当于是同一个对象的test方法
     testFunction1.invoke()

@@ -40,7 +40,7 @@ class FunctionExample函数 {
     }
 
     /**
-     * 匿名函数,如果没有参数和返回值可以省略掉fun()
+     * 匿名函数, 可以省略掉fun()
      */
     var sayHi4 = {
         println("Hi zhengjiong")

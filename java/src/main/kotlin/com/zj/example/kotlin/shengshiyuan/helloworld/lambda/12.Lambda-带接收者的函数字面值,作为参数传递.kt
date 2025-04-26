@@ -46,7 +46,7 @@ class LambdaExample12 {
             return op(x, y) == z
         }
         //lambda表达式实现
-        val myTest2: (op: (String, Int) -> Boolean, x: String, y: Int, z: Boolean) -> Boolean = { op, x, y, z ->
+        val myTest2: (op1: (String, Int) -> Boolean, x: String, y: Int, z: Boolean) -> Boolean = { op, x, y, z ->
             op(x, y) == z
         }
         //匿名函数实现

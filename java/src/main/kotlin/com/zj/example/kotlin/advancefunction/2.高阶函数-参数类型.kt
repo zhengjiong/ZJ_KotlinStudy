@@ -50,6 +50,10 @@ fun main(vararg args: String) {
     //args.forEach (PdfPrinter::println)
     args.forEach(PdfPrinter()::println)
 
+    //2025年4月25日18:18:38补充
+    val p1: (Any?) -> Unit = PdfPrinter()::println
+    val p2: (PdfPrinter, Any?) -> Unit = PdfPrinter::println
+    val p3: PdfPrinter.(Any?) -> Unit = PdfPrinter::println
 }
 
 /**

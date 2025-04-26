@@ -1,6 +1,8 @@
 package com.zj.example.kotlin.advancefunction
 
 /**
+ *
+ * Kotlin闭包概念与特性.jpeg
  * 闭包:
  * 1.函数的运行环境
  * 2.持有函数的运行状态

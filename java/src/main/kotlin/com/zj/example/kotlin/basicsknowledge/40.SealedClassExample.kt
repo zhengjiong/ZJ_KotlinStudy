@@ -1,6 +1,7 @@
 package com.zj.example.kotlin.basicsknowledge
 
 /**
+ * Kotlin密封类特性解析.jpeg
  *
  * https://github.com/huanglizhuo/kotlin-in-chinese/blob/master/ClassesAndObjects/Classes-and-Inheritance.md
 
@@ -13,6 +14,9 @@ package com.zj.example.kotlin.basicsknowledge
 注意密封类子类的扩展可以在任何地方，不必在密封类声明内部进行。
 
 使用密封类的最主要的的好处体现在你使用 when 表达式。可以确保声明可以覆盖到所有的情形，不需要再使用 else 情形。
+
+类似枚举的扩展：与枚举不同，每个子类可以有多个实例，且可以携带不同的状态。
+
  * CreateTime: 17/9/22  15:38
  * @author 郑炯
  */

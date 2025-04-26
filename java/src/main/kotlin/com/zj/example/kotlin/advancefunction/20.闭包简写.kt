@@ -64,7 +64,7 @@ class BiBaoSimple {
     /**
      * 1.匿名闭包函数完整写法
      */
-    var anonyAdd1 = fun(x: Int): (Int) -> Int {
+    var anonyAdd1:(Int) -> (Int) -> Int = fun(x: Int): (Int) -> Int {
         var innerAnonyAdd1 = fun(y: Int): Int {
             return x + y
         }
@@ -74,7 +74,7 @@ class BiBaoSimple {
     /**
      * 2.匿名闭包函数进一步简写
      */
-    var anonyAdd2 = fun(x: Int): (Int) -> Int {
+    var anonyAdd2:(Int) -> (Int) -> Int = fun(x: Int): (Int) -> Int {
         return fun(y: Int): Int {
             return x + y
         }
@@ -88,15 +88,15 @@ class BiBaoSimple {
     /**
      * 4.匿名闭包函数最终简写(函数方式)
      */
-    var anonyAdd4 = fun(x: Int) = fun(y: Int) = x + y
+    var anonyAdd4:(Int) -> (Int) -> Int = fun(x: Int) = fun(y: Int) = x + y
 
     /**
      * 5.匿名闭包函数进一步简写(lambda方式)
      */
-    var anonyAdd5 = { x: Int -> fun(y: Int): Int = x + y }
+    var anonyAdd5:(Int) -> (Int) -> Int = { x: Int -> fun(y: Int): Int = x + y }
 
     /**
      * 6.匿名闭包函数方式最终简写(lambda方式)
      */
-    var anonyAdd6 = { x: Int -> { y: Int -> x + y } }
+    var anonyAdd6:(Int) -> (Int) -> Int = { x: Int -> { y: Int -> x + y } }
 }
