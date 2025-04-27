@@ -1,6 +1,8 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld
 
 /**
+ * Kotlin闭包概念与特性.jpeg
+ * 
  * kotlin闭包
  *
  * 所谓闭包，即是函数中包含函数，这里的函数我们可以包含(Lambda表达式，匿名函数，局部函数，对象表达式)。

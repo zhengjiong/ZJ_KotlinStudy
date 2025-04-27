@@ -4,11 +4,20 @@ import java.lang.System.currentTimeMillis
 
 /**
  *
+ * Kotlin中Nothing类型解析.jpeg
+ *
  * CreateTime: 2018/9/30  11:40
  * @author 郑炯
  */
 
 /**
+ *
+ *
+ * Nothing 的特性:
+ * 无实例：Nothing 没有实例，任何返回 Nothing 的函数实际上不会正常返回（而是抛出异常或无限循环）。
+ * 所有类型的子类：Nothing 是 Kotlin 类型系统中的底层类型（Uninhabited Type），可以赋值给任何其他类型（如 String、Int 等），但反之不行。
+ *
+ *
  * Nothing,代表什么都不返回, 用于标记永远不会触达的一个代码位置,在自己的代码中,可以使用Nothing来标记永远不会返回的函数!
  * Nothing?,代表什么都不返回或者返回null
  */
