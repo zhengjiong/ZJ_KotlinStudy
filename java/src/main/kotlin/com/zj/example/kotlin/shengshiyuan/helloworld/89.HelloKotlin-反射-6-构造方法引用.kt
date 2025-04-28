@@ -3,6 +3,8 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 import kotlin.reflect.KFunction1
 
 /**
+ * Kotlin反射之类引用.jpeg
+ *
  * 构造方法引用
  * 要求有两点
  * 1.函数对象的参数要与构造方法的参数保持一致(体现在参数个数与参数类型上)
@@ -29,8 +31,24 @@ fun main(args: Array<String>) {
 
 
     myMethod1(a1)
+
+    val names = listOf("A", "B", "C")
+    val constructors1: (String) -> HelloKotlin89_2 = ::HelloKotlin89_2
+    val constructors2: KFunction1<String,HelloKotlin89_2> = ::HelloKotlin89_2
+
+    val h1: HelloKotlin89_2 = constructors1.invoke("a")
+    val h2: HelloKotlin89_2 = constructors2.call("a")
+
+    val objects1 = names.map {
+        constructors1(it)
+    }
+
+    //这里不明白可以参考Kotlin函数引用介绍.jpeg
+    val objects2 = names.map(constructors2) // 等价于 names.map { HelloKotlin89_2(it) }
 }
 
 class HelloKotlin89(val x: Int) {
 
 }
+
+class HelloKotlin89_2(val name: String)

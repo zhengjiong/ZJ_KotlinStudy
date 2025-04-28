@@ -20,8 +20,14 @@ class HelloKotlin84 {
         //获得java的class对象
         val javaClass = String::class.java
 
+        //输出:class kotlin.String
         println(kClass)
+
+        //输出:class java.lang.String
         println(javaClass)
+
+        //输出:class kotlin.String
+        println("abc"::class)
     }
 
 
@@ -38,6 +44,8 @@ class HelloKotlin84 {
         //输出:class com.zj.example.kotlin.shengshiyuan.helloworld.HelloKotlin84$Son
         println(son::class)
 
+        //输出:class com.zj.example.kotlin.shengshiyuan.helloworld.HelloKotlin84$Son
+        println(Son::class)
         //java class
         //输出:class com.zj.example.kotlin.shengshiyuan.helloworld.HelloKotlin84$Son
         println(son::class.java)

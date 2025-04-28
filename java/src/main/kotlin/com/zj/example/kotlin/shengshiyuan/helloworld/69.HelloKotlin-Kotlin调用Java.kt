@@ -4,6 +4,8 @@ import com.zj.example.kotlin.shengshiyuan.helloworld.java.KPerson
 import com.zj.example.kotlin.shengshiyuan.helloworld.java.Person
 
 /**
+ * Kotlin平台类型的介绍.jpeg
+ * 
  * Created by zhengjiong
  * date: 2018/10/4 15:59
  */
