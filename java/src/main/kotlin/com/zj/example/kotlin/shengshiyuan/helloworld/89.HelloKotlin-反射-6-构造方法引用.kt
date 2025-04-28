@@ -43,7 +43,7 @@ fun main(args: Array<String>) {
         constructors1(it)
     }
 
-    //这里不明白可以参考Kotlin函数引用介绍.jpeg
+    //这里不明白可以参考Kotlin反射之函数引用介绍.jpeg
     val objects2 = names.map(constructors2) // 等价于 names.map { HelloKotlin89_2(it) }
 }
 

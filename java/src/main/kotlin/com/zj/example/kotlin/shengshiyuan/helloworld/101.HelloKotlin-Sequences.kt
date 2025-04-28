@@ -1,6 +1,8 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld
 
 /**
+ * Kotlin Sequence功能解析.jpeg
+ *
  * 序列
  * @link https://juejin.im/post/5b28f4946fb9a00e3a5a9b8c
  *

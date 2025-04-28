@@ -40,8 +40,9 @@ class HelloKotlin90 {
         val myProp: KProperty0<Int> = "test"::length
         println(myProp.get())
 
-
         /**
+         * KProperty1是有一个接收者的属性
+         *
          * String类的属性引用
          * KProperty1是带接收者的
          * 输出:
@@ -49,5 +50,10 @@ class HelloKotlin90 {
          */
         val myProp2: KProperty1<String, Int> = String::length
         println(myProp2.get("test"))
+
+        //2025年4月28日补充:
+        val a:(String)->Int = String::length
+        //没有任何接收者的属性,包级属性或者拥有一个属性绑定在他上面了
+        val b: () -> Int = ""::length
     }
 }

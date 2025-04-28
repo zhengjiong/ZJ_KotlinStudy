@@ -10,7 +10,7 @@ import kotlin.reflect.full.createInstance
 fun main(vararg args: String) {
     val helloKotlin = HelloKotlin961::class
 
-
+    //补充:这种方式只会调用无参构造方法
     //会调用HelloKotlin961的无参构造方法
     val instance1 = helloKotlin.createInstance()
 
