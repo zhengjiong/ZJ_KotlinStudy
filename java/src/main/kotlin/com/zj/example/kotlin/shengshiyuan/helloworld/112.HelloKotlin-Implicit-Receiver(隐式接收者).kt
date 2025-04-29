@@ -2,6 +2,9 @@ package com.zj.example.kotlin.shengshiyuan.helloworld
 
 
 /**
+ * “带接收者的函数类型（如 T.() -> Unit）定义了隐式接收者的作用域，
+ * 而隐式接收者机制则在该作用域内让 this 可省略，使代码更简洁。”​​
+ *
  * Apply和with也是用的这个原理
  * CreateTime: 2024-05-08 20:09:58
  * @author 郑炯
