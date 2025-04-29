@@ -30,19 +30,22 @@ class Demo104 {
         val str2 = "j"
 
         val str3 = str1 + str2
-        val str4 = "z" + "j"
+        val str4 = "z" + "j"        //"z" + "j"会直接被编译成"zj"
         val str5 = str1 + "j"
 
         println(str3 == "zj")           //true
 
-        //kotlin中===才是比较内存地址
+        //kotlin中===才是比较内存地址, str3是在堆中创建的,所以和右边字符串池的对象不相等
         println(str3 === "zj")          //false
 
         println(str3.equals("zj"))      //true
 
-
+        //"z" + "j"会直接被编译成"zj"
+        //str4会被直接编译成"zj", 所以它是在字符串池中,右边也是这样,所以内存地址相等
         println(str4 === ("z" + "j"))   //true
 
+
+        //"z" + "j"会直接被编译成"zj",str5是在堆中创建的,所以不相等
         println(str5 === ("z" + "j"))   //false
         println(str5 === "zj")          //false
     }
