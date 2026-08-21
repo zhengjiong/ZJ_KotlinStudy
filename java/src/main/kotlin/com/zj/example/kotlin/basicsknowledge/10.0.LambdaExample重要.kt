@@ -81,6 +81,14 @@ class LambdaExample {
          * ::println就是使用函数println的引用, 相当于就是把函数当做参数来传递
          */
         args.forEach(::println)
+        val aaa  = Array<Int>::forEach
+        val function1: Array<Int>.(action: (Int) -> Unit) -> Unit = aaa
+        val function2: (arr: Array<Int>, action: (Int) -> Unit) -> Unit = aaa
+        aaa(args, ::println)
+
+        val bbb  = args::forEach
+        val bFunction1: (action: (Int) -> Unit) -> Unit = bbb
+        bbb(::println)
 
         args.forEach { element ->
             customPrintln(element)
