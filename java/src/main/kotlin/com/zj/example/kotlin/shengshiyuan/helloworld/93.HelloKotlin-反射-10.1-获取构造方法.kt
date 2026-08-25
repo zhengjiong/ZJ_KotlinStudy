@@ -1,6 +1,7 @@
 package com.zj.example.kotlin.shengshiyuan.helloworld
 
 import java.io.Serializable
+import kotlin.reflect.KFunction0
 
 /**
  * 获取构造方法
@@ -21,10 +22,16 @@ fun main(args: Array<String>) {
 
     //这种方式只有类仅仅只拥有一个构造方法的时候才可以使用
     //println(::HelloKotlin93_1)
+    val cons1 = ::HelloKotlin93_2
+    val cons2 :() -> HelloKotlin93_2 = ::HelloKotlin93_2
+    val cons3 :KFunction0<HelloKotlin93_2> = ::HelloKotlin93_2
 }
 
 class HelloKotlin93_1(value: Int) {
 
     constructor(amount: Int, color: String) : this(amount)
     constructor(amount: Int, full: Boolean) : this(amount)
+}
+
+class HelloKotlin93_2() {
 }
