@@ -5,6 +5,9 @@ import java.lang.System.currentTimeMillis
 /**
  *
  * Kotlin中Nothing类型解析.jpeg
+ * nothing2.png
+ *
+ * Nothing是所有类型的子类
  *
  * CreateTime: 2018/9/30  11:40
  * @author 郑炯
