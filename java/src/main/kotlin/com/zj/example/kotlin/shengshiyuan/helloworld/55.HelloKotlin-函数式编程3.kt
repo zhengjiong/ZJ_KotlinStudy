@@ -20,7 +20,7 @@ fun main(args: Array<String>) {
     println("---------------------------------------------")
 
     //将以字母d结尾的字符串,转换成大写的并输出
-    arr1.filter { it.endsWith("d", ignoreCase = true) }.map { it.toUpperCase() }.forEach { println(it) }
+    arr1.filter { it.endsWith("d", ignoreCase = true) }.map { it.uppercase() }.forEach { println(it) }
 }
 
 

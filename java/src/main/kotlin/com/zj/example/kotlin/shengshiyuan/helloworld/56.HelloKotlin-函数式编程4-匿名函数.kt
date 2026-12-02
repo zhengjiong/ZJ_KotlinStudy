@@ -53,11 +53,11 @@ fun main(args: Array<String>) {
     //将以字母d结尾的字符串,转换成大写的并输出
 
     //1.lambda表达式写法
-    arr1.filter { it.endsWith("d", ignoreCase = true) }.map { it.toUpperCase() }.forEach { println(it) }
+    arr1.filter { it.endsWith("d", ignoreCase = true) }.map { it.uppercase() }.forEach { println(it) }
 
     //2.匿名函数完整写法
-    arr1.filter(fun(s: String): Boolean { return s.endsWith("d", ignoreCase = true) }).map(fun(s: String): String { return s.toUpperCase() }).forEach(fun(s: String): Unit { println(s) })
+    arr1.filter(fun(s: String): Boolean { return s.endsWith("d", ignoreCase = true) }).map(fun(s: String): String { return s.uppercase() }).forEach(fun(s: String): Unit { println(s) })
 
     //3.匿名函数简写
-    arr1.filter(fun(s) = s.endsWith("d", ignoreCase = true)).map(fun(s) = s.toUpperCase()).forEach(fun(s) = println(s))
+    arr1.filter(fun(s) = s.endsWith("d", ignoreCase = true)).map(fun(s) = s.uppercase()).forEach(fun(s) = println(s))
 }

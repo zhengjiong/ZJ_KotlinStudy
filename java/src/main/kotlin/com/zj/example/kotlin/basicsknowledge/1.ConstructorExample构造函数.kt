@@ -56,7 +56,7 @@ private class Dog(var name: String) {
  * 注意主构造函数的参数可以用在初始化块内，也可以用在类的属性初始化声明处：
  */
 class Customer(val name: String) {
-    val upperCaseName = name.toUpperCase()
+    val upperCaseName = name.uppercase()
 }
 
 /**

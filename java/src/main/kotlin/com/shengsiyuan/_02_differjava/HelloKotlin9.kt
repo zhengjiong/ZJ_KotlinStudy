@@ -11,7 +11,7 @@ fun main() {
         }
     }
     println("------------------")
-    array.sorted().forEach { if (it.length > 5) println(it.toUpperCase()) }
+    array.sorted().forEach { if (it.length > 5) println(it.uppercase()) }
     println("------------------")
-    array.filter { it.length > 5 }.map { it.toUpperCase() }.sorted().forEach { println(it) }
+    array.filter { it.length > 5 }.map { it.uppercase() }.sorted().forEach { println(it) }
 }

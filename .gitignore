@@ -13,3 +13,5 @@
 .externalNativeBuild
 .cxx
 /.idea/
+/java/bin/
+/.kotlin/

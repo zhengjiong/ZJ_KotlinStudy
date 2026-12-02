@@ -22,6 +22,6 @@ fun main() {
 
     strings.filter { item ->
         item.endsWith("d", false)
-    }.forEach { println(it.toUpperCase()) }
+    }.forEach { println(it.uppercase()) }
     println("================")
 }

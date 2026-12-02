@@ -1,2 +1,0 @@
-include ':app', ':java'
-rootProject.name='KotlinStudy'

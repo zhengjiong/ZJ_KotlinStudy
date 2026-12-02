@@ -15,7 +15,7 @@ class MyClass2(var userName: String = "BB") {
         //初始化代码块
         println(userName)
         println("---------------------")
-        println(userName.toLowerCase())
+        println(userName.lowercase())
         println("---------------------")
         userName = "AA"
         println(userName)
